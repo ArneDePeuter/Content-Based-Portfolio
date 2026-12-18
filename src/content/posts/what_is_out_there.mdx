@@ -1,0 +1,22 @@
+---
+title: "What Is Out There"
+description: "Where a title streams, in which country, with which audio, subtitles and episodes"
+date: "2026-12-18"
+tags: ["Python", "FastAPI", "Docker", "4Fun"]
+thumbnail: /images/what-is-out-there-thumb.jpg
+repo: https://github.com/ArneDePeuter/what-is-out-there
+---
+
+## Overview
+
+With a VPN, "is it on Netflix here?" is the wrong question. I wanted to know where a title streams with the audio and subtitles I want, and with every episode, across all the countries I can connect to.
+
+`wiot` checks every country and streaming service at once and marks the best place to watch with a ★.
+
+![The web app](/images/what-is-out-there-web.jpg)
+
+- **Data:** TMDB for where a title streams, the Streaming Availability API for audio, subtitles and seasons.
+- **Web app:** FastAPI and a single page in one Docker container, made for phones too.
+- **Command line:** Rich tables, JSON output and config files.
+
+![The command line](/images/what-is-out-there-cli.png)
