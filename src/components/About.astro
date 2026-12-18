@@ -1,0 +1,73 @@
+---
+import hero from '../content/hero.json';
+
+const { dateOfBirth, location, nationality, languages, bio, techStack } = hero;
+
+const dob = new Date(dateOfBirth);
+const now = new Date();
+const hadBirthday = now >= new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+const age = now.getFullYear() - dob.getFullYear() - (hadBirthday ? 0 : 1);
+
+// Tools grouped in the order the groups first appear in hero.json.
+const groups = Object.entries(
+  techStack.reduce<Record<string, typeof techStack>>((acc, tech) => {
+    (acc[tech.group] ??= []).push(tech);
+    return acc;
+  }, {}),
+);
+
+const details = [
+  { label: 'Age', value: String(age) },
+  { label: 'Based in', value: location },
+  { label: 'Nationality', value: nationality },
+  { label: 'Languages', value: languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(', ') },
+];
+---
+
+<div class="grid gap-12 @3xl:grid-cols-[minmax(0,1fr)_15rem] @7xl:grid-cols-[minmax(0,58ch)_14rem_minmax(0,1fr)] @7xl:gap-16">
+  <div class="max-w-[62ch] space-y-4 font-serif text-[1.1875rem] leading-[1.7]">
+    {bio.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+
+  <dl class="space-y-3 text-[0.9rem]">
+    {details.map(({ label, value }) => (
+      <div>
+        <dt class="text-muted">{label}</dt>
+        <dd class="mt-0.5">{value}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <div class="@3xl:col-span-2 @7xl:col-span-1">
+    <dl class="space-y-4" aria-label="Tools I work with">
+      {groups.map(([group, tools]) => (
+        <div>
+          <dt class="text-[0.85rem] text-muted">{group}</dt>
+          <dd class="mt-1.5">
+            <ul class="flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]">
+              {tools.map((tech) => (
+                <li class="flex items-center gap-2">
+                  {tech.icon && (
+                    <span
+                      aria-hidden="true"
+                      class="tech-icon h-4 w-4 shrink-0 bg-muted"
+                      style={`--icon:url(${tech.icon.startsWith('/') ? tech.icon : `https://cdn.simpleicons.org/${encodeURIComponent(tech.icon)}`})`}
+                    ></span>
+                  )}
+                  {tech.name}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</div>
+
+<style>
+  /* Brand icons recolored to the theme's text color. */
+  .tech-icon {
+    mask: var(--icon) center / contain no-repeat;
+  }
+</style>

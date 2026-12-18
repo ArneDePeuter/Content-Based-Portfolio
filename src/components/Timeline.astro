@@ -1,0 +1,164 @@
+---
+import { formatRange, toYearFraction } from '../lib/dates';
+
+export interface TimelineRow {
+  id: string;
+  title: string;
+  organization?: string;
+  organizationUrl?: string;
+  description?: string;
+  start: string;
+  end: string | 'present';
+  kind: 'education' | 'work';
+  href?: string;
+  hrefLabel?: string;
+}
+
+interface Props {
+  rows: TimelineRow[];
+}
+
+const { rows } = Astro.props;
+
+const lanes = [
+  { kind: 'education', title: 'Education' },
+  { kind: 'work', title: 'Work' },
+] as const;
+
+const now = toYearFraction('present');
+const firstYear = Math.floor(Math.min(...rows.map((r) => toYearFraction(r.start))));
+const lastYear = Math.floor(now) + 1;
+const span = lastYear - firstYear;
+const years = Array.from({ length: span }, (_, i) => firstYear + i);
+
+const pct = (value: number) => `${(((value - firstYear) / span) * 100).toFixed(3)}%`;
+
+function bar(row: TimelineRow) {
+  const start = toYearFraction(row.start);
+  const end = Math.max(toYearFraction(row.end), start + 1 / 12);
+  return { left: pct(start), width: `${(((end - start) / span) * 100).toFixed(3)}%` };
+}
+
+const barColor = {
+  education: 'bg-series-education',
+  work: 'bg-series-work',
+};
+
+let index = 0;
+---
+
+<div class="timeline" style={`--years:${span}`}>
+  <div class="timeline-row" aria-hidden="true">
+    <div></div>
+    <div class="relative h-5 text-[0.75rem] text-muted tabular">
+      {years.map((year, i) => (
+        <span class:list={['absolute top-0 pl-1', i % 2 === 1 && '@max-xl:hidden']} style={`left:${pct(year)}`}>
+          {year}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  {lanes.map((lane) => {
+    const laneRows = rows
+      .filter((r) => r.kind === lane.kind)
+      .sort((a, b) => toYearFraction(a.start) - toYearFraction(b.start));
+    if (laneRows.length === 0) return null;
+
+    return (
+      <div class="mt-6">
+        <h3 class="mb-1 flex items-center gap-2 text-[0.85rem] font-semibold text-muted">
+          <span aria-hidden="true" class:list={['h-2 w-4 rounded-[4px]', barColor[lane.kind]]}></span>
+          {lane.title}
+        </h3>
+        <ul>
+          {laneRows.map((row) => {
+            const b = bar(row);
+            const ongoing = row.end === 'present';
+            const i = index++;
+            return (
+              <li class="timeline-row -mx-3 border-t border-rule px-3 py-3 transition-colors hover:bg-surface">
+                <div class="min-w-0">
+                  <p class="text-[0.98rem] font-medium leading-snug">
+                    {row.href ? (
+                      <a href={row.href} class="underline decoration-rule underline-offset-4 hover:decoration-ink">
+                        {row.title}
+                      </a>
+                    ) : (
+                      row.title
+                    )}
+                  </p>
+                  <p class="mt-0.5 text-[0.85rem] text-muted tabular">
+                    {row.organization && (
+                      <span>
+                        {row.organizationUrl ? (
+                          <a href={row.organizationUrl} target="_blank" rel="noopener noreferrer" class="underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink">{row.organization}</a>
+                        ) : row.organization}<Fragment>, </Fragment>
+                      </span>
+                    )}
+                    {formatRange(row.start, row.end)}
+                  </p>
+                  {row.description && (
+                    <p class="mt-1.5 max-w-[48ch] text-[0.85rem] leading-relaxed text-muted">{row.description}</p>
+                  )}
+                </div>
+
+                <div class="timeline-track relative h-6 self-center mt-3 @[40rem]:mt-0" aria-hidden="true">
+                  <span class="absolute inset-y-0 w-px bg-ink/50" style={`left:${pct(now)}`}></span>
+                  <span
+                    class:list={['timeline-bar absolute top-1/2 h-2 -translate-y-1/2 rounded-[4px]', barColor[row.kind], ongoing && 'is-ongoing']}
+                    style={`left:${b.left};width:${b.width};--i:${i}`}
+                  ></span>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .timeline-row {
+    display: grid;
+    gap: 0 2rem;
+  }
+
+  @container (min-width: 40rem) {
+    .timeline-row {
+      grid-template-columns: minmax(0, 15rem) 1fr;
+    }
+  }
+
+  @container (min-width: 72rem) {
+    .timeline-row {
+      grid-template-columns: minmax(0, 22rem) 1fr;
+    }
+  }
+
+  .timeline-track {
+    background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+    background-size: calc(100% / var(--years)) 100%;
+  }
+
+  .timeline-bar {
+    transform-origin: left center;
+    animation: grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 60ms + 150ms);
+  }
+
+  /* Ongoing work fades out at its right edge: it has no end yet. */
+  .timeline-bar.is-ongoing {
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+</style>

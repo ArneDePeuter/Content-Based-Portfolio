@@ -1,0 +1,130 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { postTypes, postTypeStyle } from '../lib/postTypes';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+}
+
+const { posts } = Astro.props;
+
+const filters = [
+  { value: 'all', label: 'All', count: posts.length, swatch: undefined },
+  ...postTypes
+    .map((type) => ({
+      value: type,
+      label: postTypeStyle[type].label,
+      count: posts.filter((post) => post.data.type === type).length,
+      swatch: postTypeStyle[type].swatch,
+    }))
+    .filter((f) => f.count > 0),
+];
+---
+
+<!-- Hidden until the script runs: without JavaScript every project is simply shown. -->
+<div id="project-filter" role="group" aria-label="Filter projects by type" class="mb-8 flex flex-wrap gap-2" hidden>
+  {filters.map((f) => (
+    <button
+      type="button"
+      data-filter={f.value}
+      aria-pressed={f.value === 'all' ? 'true' : 'false'}
+      class="inline-flex items-center gap-2 rounded-[3px] border border-rule px-3 py-1.5 text-[0.9rem] text-muted transition-colors hover:border-ink hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg"
+    >
+      {f.swatch && <span aria-hidden="true" class:list={['h-2 w-2 rounded-[2px]', f.swatch]}></span>}
+      {f.label}
+      <span class="tabular">{f.count}</span>
+    </button>
+  ))}
+</div>
+<p id="project-filter-status" class="sr-only" aria-live="polite"></p>
+
+<ul id="project-list" class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] gap-x-8 gap-y-12">
+  {posts.map((post) => (
+    <li class="group relative flex flex-col" data-type={post.data.type}>
+      <div class="aspect-[16/10] overflow-hidden rounded-[4px] border border-rule bg-surface">
+        {post.data.thumbnail && post.data.thumbnailFit === 'contain' ? (
+          <div class="logo-panel flex h-full items-center justify-center p-[10%]">
+            <img
+              src={post.data.thumbnail}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="max-h-full w-auto max-w-full object-contain"
+            />
+          </div>
+        ) : post.data.thumbnail ? (
+          <img
+            src={post.data.thumbnail}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover"
+          />
+        ) : (
+          <div class="flex h-full items-end p-4 text-[2rem] font-semibold leading-none tracking-[-0.03em] text-rule">
+            {post.data.title}
+          </div>
+        )}
+      </div>
+
+      <p class="mt-4 flex items-baseline gap-3 text-[0.85rem] text-muted tabular">
+        <span class="inline-flex items-center gap-1.5 text-ink">
+          <span aria-hidden="true" class:list={['h-2 w-2 rounded-[2px]', postTypeStyle[post.data.type].swatch]}></span>
+          {postTypeStyle[post.data.type].label}
+        </span>
+        {post.data.ongoing ? (
+          <span class="font-medium text-accent">Ongoing</span>
+        ) : (
+          <time datetime={post.data.date.toISOString()}>{post.data.date.getFullYear()}</time>
+        )}
+      </p>
+
+      <h3 class="mt-1.5 truncate text-[1.125rem] font-semibold tracking-[-0.01em]" title={post.data.title}>
+        <a href={`/posts/${post.id}`} class="after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4">
+          {post.data.title}
+        </a>
+      </h3>
+
+      <p class="mt-1 line-clamp-2 min-h-[2lh] leading-relaxed text-muted">{post.data.description}</p>
+    </li>
+  ))}
+</ul>
+
+<script>
+  const filter = document.getElementById('project-filter');
+  const status = document.getElementById('project-filter-status');
+  const items = [...document.querySelectorAll<HTMLElement>('#project-list > li')];
+  const buttons = [...(filter?.querySelectorAll<HTMLButtonElement>('button[data-filter]') ?? [])];
+  const valid = new Set(buttons.map((b) => b.dataset.filter));
+
+  function apply(value: string, announce: boolean) {
+    const type = valid.has(value) ? value : 'all';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === type)));
+
+    let shown = 0;
+    items.forEach((item) => {
+      const visible = type === 'all' || item.dataset.type === type;
+      item.hidden = !visible;
+      if (visible) shown++;
+    });
+
+    if (announce && status) status.textContent = `Showing ${shown} ${shown === 1 ? 'project' : 'projects'}`;
+  }
+
+  if (filter) {
+    filter.hidden = false;
+    apply(new URLSearchParams(location.search).get('type') ?? 'all', false);
+
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        const value = button.dataset.filter ?? 'all';
+        apply(value, true);
+        // Keep the filter in the URL so a filtered view can be shared.
+        const url = new URL(location.href);
+        if (value === 'all') url.searchParams.delete('type');
+        else url.searchParams.set('type', value);
+        history.replaceState(null, '', url);
+      }),
+    );
+  }
+</script>

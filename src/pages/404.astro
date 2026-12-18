@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout noindex title="Page not found" description="This page doesn't exist.">
+  <section class="page @container pb-16 pt-16 sm:pt-24">
+    <p class="text-[0.95rem] text-muted tabular">Error 404</p>
+    <h1 class="mt-4 max-w-[16ch] text-[clamp(2.75rem,1.5rem+5vw,6rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
+      This page doesn't exist.
+    </h1>
+    <p class="mt-6 max-w-[48ch] text-[clamp(1.1rem,1rem+0.4vw,1.3rem)] leading-snug text-muted">
+      The link may be outdated or mistyped. Everything on this site is reachable from the home page.
+    </p>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a
+        href="/"
+        class="rounded-[3px] bg-accent px-4 py-2.5 text-[0.95rem] font-medium text-accent-ink transition-opacity hover:opacity-90"
+      >
+        Go to the home page
+      </a>
+      <a
+        href="/#projects"
+        class="rounded-[3px] border border-rule px-4 py-2.5 text-[0.95rem] font-medium transition-colors hover:border-ink"
+      >
+        See all projects
+      </a>
+    </div>
+  </section>
+</BaseLayout>

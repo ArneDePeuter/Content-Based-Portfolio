@@ -1,0 +1,20 @@
+---
+import hero from '../content/hero.json';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-rule">
+  <div class="page flex flex-col gap-4 py-10 text-[0.9rem] text-muted sm:flex-row sm:items-center sm:justify-between">
+    <p>© {year} {hero.firstName} {hero.lastName}</p>
+    <ul class="flex flex-wrap gap-x-5 gap-y-2">
+      <li><a href={`mailto:${hero.email}`} class="hover:text-ink">{hero.email}</a></li>
+      {hero.socialLinks.filter((link) => link.label === 'LinkedIn').map((link) => (
+        <li>
+          <a href={link.url} target="_blank" rel="noopener noreferrer" class="hover:text-ink">{link.label}</a>
+        </li>
+      ))}
+      <li><a href="/llms.txt" class="hover:text-ink">llms.txt</a></li>
+    </ul>
+  </div>
+</footer>

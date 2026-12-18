@@ -1,0 +1,22 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  intro?: string;
+}
+
+const { id, title, intro } = Astro.props;
+---
+
+<section id={id} class="page scroll-mt-24 py-12 sm:py-16" aria-labelledby={`${id}-title`}>
+  <div class="grid gap-8 border-t border-ink pt-6 md:grid-cols-[11rem_1fr] md:gap-10 xl:grid-cols-[15rem_1fr] xl:gap-16">
+    <div class="md:sticky md:top-24 md:self-start">
+      <h2 id={`${id}-title`} class="text-[1.125rem] font-semibold tracking-[-0.01em]">{title}</h2>
+      {intro && <p class="mt-2 max-w-[28ch] text-[0.9rem] leading-relaxed text-muted">{intro}</p>}
+      <slot name="aside" />
+    </div>
+    <div class="@container min-w-0">
+      <slot />
+    </div>
+  </div>
+</section>

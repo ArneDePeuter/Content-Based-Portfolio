@@ -1,46 +1,209 @@
 @import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource-variable/source-serif-4/opsz-italic.css";
 @plugin "@tailwindcss/typography";
 
+/* Theme tokens. System preference by default, data-theme overrides it. */
 :root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #15171c;
+  --muted: #5a606b;
+  --rule: #dce0e6;
+  --accent: #1f47d1;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4eafb;
+  /* Timeline series (validated with the dataviz palette checks) */
+  --series-education: #0f8a6a;
+  --series-work: #c9560e;
+  --series-personal: #2b55e0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #14171c;
+    --surface: #1b1f26;
+    --ink: #e9ebef;
+    --muted: #9aa1ad;
+    --rule: #2c323c;
+    --accent: #8fa6ff;
+    --accent-ink: #10131a;
+    --accent-soft: #232c47;
+    --series-education: #2fa883;
+    --series-work: #d9782b;
+  --series-personal: #5b7cff;
+    --series-personal: #5b7cff;
+  }
+}
+
+:root[data-theme="dark"] {
   color-scheme: dark;
+  --bg: #14171c;
+  --surface: #1b1f26;
+  --ink: #e9ebef;
+  --muted: #9aa1ad;
+  --rule: #2c323c;
+  --accent: #8fa6ff;
+  --accent-ink: #10131a;
+  --accent-soft: #232c47;
+  --series-education: #2fa883;
+  --series-work: #d9782b;
+  --series-personal: #5b7cff;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  background: #09090b;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-series-education: var(--series-education);
+  --color-series-work: var(--series-work);
+  --color-series-personal: var(--series-personal);
+
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01";
+  -webkit-text-size-adjust: 100%;
 }
 
-body {
-  background-image:
-    radial-gradient(circle at top left, rgba(34, 211, 238, 0.08), transparent 25%),
-    radial-gradient(circle at top right, rgba(168, 85, 247, 0.08), transparent 25%);
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Full-width page gutter shared by every section */
+.page {
+  width: 100%;
+  padding-inline: clamp(1.5rem, 4vw, 4.5rem);
+}
+
+/* Logos are made for a light background; keep one in both themes, slightly dimmed in dark. */
+.logo-panel {
+  background: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-panel {
+    background: #e9ebef;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+}
+
+:root[data-theme="dark"] .logo-panel {
+  background: #e9ebef;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Long-form text in posts */
+.prose-post {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--rule);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--ink);
+  --tw-prose-pre-code: var(--ink);
+  --tw-prose-pre-bg: var(--surface);
+  --tw-prose-th-borders: var(--rule);
+  --tw-prose-td-borders: var(--rule);
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.7;
+}
+
+.prose-post :where(h1, h2, h3, h4) {
+  font-family: var(--font-sans);
+  letter-spacing: -0.015em;
+}
+
+.prose-post :where(img) {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+/* Narrow screens: tables scroll inside the text column */
+@media (max-width: 40rem) {
+  .prose-post :where(table) {
+    display: block;
+    overflow-x: auto;
+    font-size: 0.85em;
   }
 }
 
-.fade-in-up {
-  animation: fade-in-up 0.45s ease-out both;
+/* A row of phone screenshots: side by side, or swiped through on a phone */
+.post-phones {
+  display: flex;
+  gap: 1rem;
+  margin-block: 2.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.post-phones img {
+  flex: 1 0 min(70vw, 15rem);
+  width: 0;
+  height: auto;
+  min-width: 0;
+  scroll-snap-align: start;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+
+.prose-post :where(code):not(:where(pre code))::before,
+.prose-post :where(code):not(:where(pre code))::after {
+  content: none;
+}
+
+.prose-post :where(code):not(:where(pre code)) {
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  font-weight: 500;
+}
+
+.prose-post :where(pre) {
+  border: 1px solid var(--rule);
+  font-size: 0.85em;
+}
+
+.prose-post :where(a) {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-in-up {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
