@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arne.depeuter.org/sitemap-index.xml
