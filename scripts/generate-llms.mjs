@@ -12,8 +12,9 @@ const CONTENT_DIRS = [
 const hero = JSON.parse(await fs.readFile(path.join(ROOT, 'src/content/hero.json'), 'utf8'));
 
 const dob = new Date(hero.dateOfBirth);
-const age = new Date().getFullYear() - dob.getFullYear();
-const dobFormatted = dob.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const now = new Date();
+const hadBirthday = now >= new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+const age = now.getFullYear() - dob.getFullYear() - (hadBirthday ? 0 : 1);
 
 const PERSONAL_INFO = `# ${hero.firstName} ${hero.lastName}
 ${hero.tagline}
@@ -23,7 +24,7 @@ ${hero.headline} ${hero.headlineAccent}
 ${hero.bio.join('\n\n')}
 
 ## Personal
-- Date of birth: ${dobFormatted} (age ${age})
+- Age: ${age}
 - Location: ${hero.location}
 - Nationality: ${hero.nationality}
 - Languages: ${hero.languages.map((l) => `${l.name} (${l.level})`).join(', ')}
@@ -33,11 +34,13 @@ ${hero.bio.join('\n\n')}
 ${hero.socialLinks.map((l) => `- ${l.label}: ${l.url}`).join('\n')}
 
 ## Tech Stack
-${hero.techStack.map((t) => t.name).join(', ')}
+${[...new Set(hero.techStack.map((t) => t.group))]
+  .map((g) => `- ${g}: ${hero.techStack.filter((t) => t.group === g).map((t) => t.name).join(', ')}`)
+  .join('\n')}
 
 ## Notes
-- Posts with "work: true" = work experience
-- Posts with "work: false" = projects
+- Posts have "type": work, university or personal; "tags" are the technologies used
+- Posts with "ongoing: true" are still being worked on
 - Timeline JSON provides supporting context
 
 ---`;

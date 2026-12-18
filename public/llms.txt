@@ -1,17 +1,17 @@
 # Arne De Peuter
-Computer Science Masters Student
+Computer Science Master's Student
 
-I like to build systems and work with data, focusing on structure and performance.
+Whatever I'm working on, I go all in. Right now that's research into LLM-driven software engineering.
 
-I'm mainly interested in how systems are designed and how data moves through them. Most of my work sits between backend development, data engineering, and machine learning.
+I'm a computer science master's student at the University of Antwerp, specializing in data science and AI. My current focus is research into LLM-driven software engineering.
 
-I like working on systems end-to-end, from designing architecture to building the backend and experimenting with data and models on top of it.
+My interests follow my work. Whatever field I end up in, I get drawn in until I think I understand it. Then I discover how much I still don't know, and it starts all over again.
 
 ## Personal
-- Date of birth: 5 January 2003 (age 23)
+- Age: 23
 - Location: Antwerp, Belgium
 - Nationality: Belgian, USA
-- Languages: Dutch (Native), English (Fluent), French (Intermediate), German (Basic)
+- Languages: Dutch (Native), English (Fluent), French (Basic), German (Basic)
 
 ## Contact
 - Email: arne@depeuter.org
@@ -20,11 +20,13 @@ I like working on systems end-to-end, from designing architecture to building th
 - LeetCode: https://leetcode.com/ArneDP
 
 ## Tech Stack
-Python, FastAPI, Pandas, NumPy, scikit-learn, PyTorch, Dlt, LangGraph, C, C++, Rust, Ollama, React, Docker, Kubernetes, PostgreSQL, Auth0, Nginx, mosquitto, Git, Linux
+- Languages: Python, C++, C, SQL, TypeScript
+- Data science & AI: PyTorch, pandas, NumPy, scikit-learn, dlt, LangGraph
+- Backend & infrastructure: FastAPI, PostgreSQL, Docker, Nginx, React
 
 ## Notes
-- Posts with "work: true" = work experience
-- Posts with "work: false" = projects
+- Posts have "type": work, university or personal; "tags" are the technologies used
+- Posts with "ongoing: true" are still being worked on
 - Timeline JSON provides supporting context
 
 ---
@@ -38,27 +40,37 @@ All source markdown and JSON files:
 
 ---
 title: "Chess engine"
-description: "Chess enigne with minimax using bitboards"
+description: "A chess engine in C++ that stores the board as 64-bit numbers, generates every legal move, and searches ahead for the best one."
 date: "2023-04-29"
-tags: ["UAntwerpen", "C++", "bitboards", "minimax"]
-thumbnail: https://upload.wikimedia.org/wikipedia/commons/6/6f/ChessSet.jpg
-repo: https://github.com/ArneDePeuter/ChessEngine
+type: university
+tags: ["C++", "CMake"]
+thumbnail: /images/posts/chess.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/ChessEngine
 ---
 
-## Overview
+A chess engine I wrote in C++ in my first year at the University of Antwerp. It started as a project for the Introduction to Programming course; the semester after, I rebuilt it from scratch with a cleaner design.
 
-A chess engine written in C++ that uses bitboards for efficient board representation and move generation. The engine implements the minimax algorithm with alpha-beta pruning to evaluate positions and select optimal moves, enabling adversarial AI gameplay.
+## Starting over, again and again
 
-This project is a reiteration of a project from the Introduction to Programming course at the University of Antwerp. In the following semester, I reimplemented the engine with a cleaner architecture and improved code organization.
+Most of this project was re-engineering. I kept discovering that the way I stored the board was holding the engine back, and started over: first a 2D array, then a vector, then a flat array, and finally bitboards. Bitboards were a completely new way of thinking for me, and I spent many hours getting my head around them. Learning how minimax search works took a long time too. By the end I was really proud of it, and my professor called it a really nice project for a first-year student.
 
-## Features
+## Bitboards
 
-- Bitboard-based board representation for performance
-- Legal move generation (including castling, en passant, promotion)
-- Minimax search with alpha-beta pruning
-- Basic evaluation function (material + positional heuristics)
-- Move ordering to improve pruning efficiency
-- Command-line interface to play against the engine
+The engine stores the board as bitboards: one 64-bit number per piece type and colour, where each bit is one square. Moves are then computed with bit operations instead of loops over the board. For example, all squares a rook can reach are found by sliding a bit in each direction until it hits another piece.
+
+The hardest part of chess move generation is legality: a move must never leave your own king in check. The engine handles this with pins and checks. To find which of your pieces are pinned, it pretends there's a queen on your king's square and looks along every line it could move, to see where an enemy piece behind one of your own would attack the king if that piece moved. Castling and en passant are supported too, and any position can be loaded from FEN, the standard notation for a chess position.
+
+## Testing with perft
+
+To check that move generation is correct, the engine has a perft command: it counts every position reachable from the start position to a given depth. Those numbers are known for standard chess, so any difference points to a bug. It also prints the count per first move, which narrows the bug down to a single move.
+
+## Searching for a move
+
+The engine picks a move with minimax search and alpha-beta pruning: it looks a number of moves ahead, assumes both sides play their best, and skips lines that can't change the outcome. Positions are scored by the material on the board. Every move can be undone and redone, which the search relies on to step back after trying a move.
+
+You play against it from the command line: enter moves, undo or redo them, ask for the best move at a given depth, or run perft.
 
 
 
@@ -66,31 +78,118 @@ This project is a reiteration of a project from the Introduction to Programming 
 ## FILE: src/content/posts/compiler.mdx
 
 ---
-title: "C-Compiler"
-description: "A subset implementation of the C-compiler"
+title: "C compiler"
+description: "A compiler for a large part of C, written from scratch in Python: it checks the code, optimises it, and generates both LLVM IR and MIPS assembly."
 date: "2024-06-02"
-tags: ["UAntwerpen", "Python", "LLVM"]
-thumbnail: https://llvm.org/img/DragonFull.png
-repo: https://github.com/ArneDePeuter/UA-2024-Compiler
+type: university
+tags: ["Python", "ANTLR", "LLVM", "llvmlite", "MIPS", "pytest", "GitHub Actions"]
+thumbnail: /images/posts/compiler.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/UA-2024-Compiler
 ---
 
-## Overview
+A project for the Compilers course at the University of Antwerp, in a team of three. Over one semester we built a compiler for a large part of C, from scratch in Python. It turns C source code into two targets: LLVM IR, which LLVM can compile for any machine, and MIPS assembly, which runs on a simulated processor. I'm proud of it as a whole: by the end, it compiled real programs with pointers, arrays, structs and recursive functions.
 
-This project is a compiler for a subset of the C programming language, developed in Python as part of the University of Antwerp coursework. 
-It uses ANTLR for parsing and includes the full compilation pipeline: parsing source code into an AST, semantic analysis with symbol table generation, optimization passes such as constant folding and constant propagation, and code generation to both LLVM IR and MIPS.
+## How it works
 
-## Features
+The compiler is split into steps, each working on the same syntax tree, so both targets share everything before code generation:
 
-- Parsing a subset of C using ANTLR
-- Abstract Syntax Tree generation and visualization
-- Symbol table generation and scoped semantic analysis
-- Constant folding and constant propagation optimizations
-- Type checking and semantic error detection
-- Support for variables, pointers, casts, and implicit conversions
-- Control flow support including `if`, `else`, `while`, `for`, `switch`, `break`, and `continue`
-- Support for functions, local/global scope, and enums
-- Code generation to LLVM IR
-- Code generation to MIPS
+1. **Preprocessing.** `#define` and `#include` are handled before parsing.
+2. **Parsing.** An ANTLR grammar, split into modules for tokens, types, expressions and statements, turns the code into a parse tree, which is converted into our own syntax tree.
+3. **Semantic analysis.** A symbol table with nested scopes tracks every variable, function and type. It reports errors such as using an undeclared variable, assigning to a constant or calling a function with the wrong argument types, and warns about conversions that lose information.
+4. **Optimisation.** Constant folding replaces `3 + 4` by `7`, constant propagation replaces variables by their value where it's known, and code after a `return`, `break` or `continue` is removed.
+5. **Code generation.** Visitors walk the tree and emit LLVM IR or MIPS assembly, with the original C code added as comments, so the output is easy to follow.
+
+For LLVM IR we used llvmlite, a Python library for building LLVM code. For MIPS no such library existed, so I designed our own: mipslite. It mirrors the structure of llvmlite, with modules, functions and blocks of instructions, and also keeps track of which registers are in use. That way, both back ends could be written the same way.
+
+The syntax tree and the symbol table can both be drawn as graphs, which helped a lot when debugging.
+
+## What it compiles
+
+Pointers and pointer arithmetic, multi-dimensional arrays, strings, structs that contain other structs, enums, typedefs, `if`, `switch` and all loops, functions with recursion, global and local variables, and `printf` and `scanf` for input and output.
+
+## My part
+
+I mainly worked on the front of the compiler: the grammar, the parser, the syntax tree, the symbol table, the optimisations and the LLVM back end. I also set up mipslite, which my teammates then extended while they took the lead on the MIPS back end. We wrote the tests together, over 200 files of them, run automatically on every push with GitHub Actions.
+
+
+
+
+## FILE: src/content/posts/computer_vision.mdx
+
+---
+title: "Fashion Computer Vision"
+description: "A small computer vision system for a fashion platform: it recognises clothing, finds visually similar items, and is compressed to run on limited hardware."
+date: "2026-06-30"
+type: university
+tags: ["Python", "PyTorch", "Jupyter", "scikit-learn"]
+thumbnail: /images/posts/computer_vision.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/UA-2026-Fashion-Computer-Vision
+---
+
+A solo project for the Artificial Neural Networks course at the University of Antwerp. The brief: build a small computer vision system for a fashion platform that can classify clothing, find visually similar items, and stay light enough to run on limited hardware. I worked with Fashion-MNIST, a dataset of small greyscale images of ten kinds of clothing, from T-shirts and dresses to sneakers and bags, and applied the course's best practices at every step.
+
+## Part A: Picking a backbone
+
+I compared a standard convolutional network with a depthwise separable one, which splits each convolution into two cheaper steps. To keep the comparison fair, both went through the same process: a baseline run, which overfitted quickly, then data augmentation (flips, small shifts and rotations) to fix that, then a sweep over 20 combinations of optimiser, learning rate and weight decay, and finally a retrained model with the best settings.
+
+| Model | Accuracy | Parameters | FLOPs |
+|---|---|---|---|
+| Standard CNN | 85.8% | 94k | 7.5M |
+| Depthwise separable CNN | **90.4%** | **31k** | **2.1M** |
+
+The depthwise separable network wasn't a trade-off: it was more accurate *and* about three times smaller and cheaper.
+
+## Part B: Learning similarity
+
+To find similar items, the model needs to place similar images close together rather than just name a class. I kept the backbone, replaced the classification layer with an embedding layer, and trained the whole model with triplet loss, which pulls an image towards one of the same kind and pushes it away from a different one. A sweep over the loss margin picked the best setting.
+
+The result: for 84% of the images, the single most similar item the model finds is the same kind of clothing, and for 94% there's a match among the top five. The mistakes it makes are the ones a person would make too, such as shirts versus T-shirts, or coats versus pullovers. A t-SNE plot of the embeddings shows each kind of clothing as its own cluster, with overlaps only between those similar pairs.
+
+## Part C: Shrinking it further
+
+Finally, I tried two ways to make the retrieval model smaller:
+
+- **Pruning** set the 50% smallest weights to zero, and retrieval quality barely changed. But the zeros are still stored and computed, so on normal hardware the model isn't actually faster. The sparsity is real; the speedup is not.
+- **Knowledge distillation** trained a much smaller student network to copy the embeddings of the original. The student is 2.8 times smaller and needs 3.2 times fewer computations, on any hardware. Its top-1 accuracy drops, but it still finds a correct match in the top five 90% of the time.
+
+For a platform that shows users a row of similar items, the distilled student is the model I'd deploy.
+
+
+
+
+## FILE: src/content/posts/cscbe.mdx
+
+---
+title: "Cyber Security Challenge Belgium 2026"
+description: "My first capture the flag: the qualifiers of the Cyber Security Challenge Belgium. With one day of a 33-hour competition, I finished 109th of 632 players."
+date: "2026-02-28"
+type: personal
+tags: ["CTF", "Security"]
+thumbnail: /images/posts/cscbe.webp
+links:
+  - label: Cyber Security Challenge Belgium
+    url: https://www.cybersecuritychallenge.be/
+---
+
+The Cyber Security Challenge Belgium is a security competition for students in Belgium. Its qualifiers are a capture the flag: a set of challenges in categories such as web, cryptography, reverse engineering and forensics, each hiding a secret string, the flag. Find the flag, submit it, and you score the points.
+
+The 2026 qualifiers ran online for 33 hours, from Friday morning to Saturday evening. This year they were individual for the first time: no team to lean on, every player on their own.
+
+## My first CTF
+
+It was my first CTF, and I only had time for one of the two days. I solved challenges in every category, and finished **109th of 632 players**, in the top 18%, with 5,215 points. Of the 22 players from the University of Antwerp, I was sixth.
+
+The scoring made that harder than it sounds. Every challenge started at 500 points and lost value as more players solved it, down to 50. So the easy challenges that everyone solves are worth little, and points come from the ones only a few people crack.
+
+## What I took from it
+
+Above all, it was super fun. Every challenge felt like a puzzle, and the best ones were nested: solving one layer only revealed the next, a file hidden inside a file, or a secret behind another secret, until the flag finally came out.
+
+It was also the first time so much of what I learned over the past years came together at once. Networking, security, coding, problem solving and all kinds of other knowledge from different courses and projects suddenly mattered in the same weekend.
 
 
 
@@ -99,39 +198,59 @@ It uses ANTLR for parsing and includes the full compilation pipeline: parsing so
 
 ---
 title: "Dashcam"
-description: "IoT system that detects car crashes using on-device ML and sensor fusion"
+description: "An IoT dashcam that detects crashes on the device itself, then uploads the footage, location and impact data around the crash."
 date: "2026-05-18"
-tags: ["UAntwerpen", "IOT", "ML"]
-thumbnail: https://raw.githubusercontent.com/ArneDePeuter/UA-2026-Dashcam/refs/heads/master/docs/image.png
-repo: https://github.com/ArneDePeuter/UA-2026-Dashcam
+type: university
+tags: ["Python", "TensorFlow Lite", "MQTT", "FastAPI", "PostgreSQL", "Docker", "React", "TypeScript"]
+thumbnail: /images/posts/dashcam.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/UA-2026-Dashcam
 ---
 
-## Overview
+A project for the Internet of Things course at the University of Antwerp, in a team of three. The dashcam watches the road and detects crashes on the device itself. When it detects one, it saves the video clip and the GPS and accelerometer readings from around the crash, and uploads them to a cloud back end where they can be viewed in a web app. I built the machine learning model and all of the software on the devices; my teammates built the web app and part of the back end.
 
-An end-to-end IoT dashcam system that detects car crashes in real time using on-device machine learning and multi-sensor fusion. When a crash is detected, the system automatically captures a video clip, extracts GPS and accelerometer windows around the event, and uploads everything to a cloud backend accessible through a web dashboard.
-
-### Edge ML: SOTA Diluted for the Real World
-
-The ML pipeline is inspired by the **Dynamic-Spatial-Attention RNN (DSA-RNN)** from Chan et al. (2016), a state-of-the-art crash anticipation model using Faster R-CNN, VGG16, and spatial attention. Running that on a Google Coral Dev Board is a non-starter, so the architecture was rethought from the ground up for Edge TPU constraints.
-
-**Two-stage inference:**
-
-- **MobileNetV2 (int8, Edge TPU)** replaces VGG16 as the feature extractor. Fine-tuned on the [Car Crash Dataset (CCD)](https://github.com/Cogito2012/CarCrashDataset) using transfer learning. Fine-tuned in **Google Colab** on GPU.
-
-- **LSTM (NumPy, ARM CPU)** trained in **Google Colab** on 10-frame sliding windows of fine tuned MobileNetV2 embeddings.
-
-### Firmware
+## How it fits together
 
 | Device | Role |
-|--------|------|
-| Coral Dev Board | ML crash detection |
-| Pycom Pysense | Acceleration trigger from crashing (> 2.5G) |
-| Pycom Pytrack | Location context |
+|---|---|
+| Google Coral Dev Board | Runs the crash detection model on the camera feed |
+| Pycom Pysense | Reads the accelerometer and flags hard impacts (over 2.5 g) |
+| Pycom Pytrack | Reads the GPS location |
+| Edge host | Runs the WiFi access point and the MQTT broker, keeps a rolling buffer of sensor data, and uploads crash events |
 
-### Cloud
+All devices talk to each other over MQTT. The edge host keeps the last few seconds of every sensor in memory, so when a crash is detected it can upload what happened just before and after it. The cloud back end is built with FastAPI and PostgreSQL, with separate authentication for users and for devices.
 
-- **Backend:** async FastAPI + PostgreSQL + Traefik, Auth0 JWT, API key auth for devices
-- **Webapp:** React + TypeScript + Auth0
+## Crash detection on a small device
+
+The starting point was a published model for anticipating accidents in dashcam video (Chan et al., 2016). It relies on large networks, Faster R-CNN and VGG16 with an attention-based RNN, that are far too heavy for the Coral board. I kept the core idea, looking at a short sequence of frames rather than a single one, and rebuilt the rest for the hardware:
+
+- **MobileNetV2 instead of VGG16.** I fine-tuned it on crash and normal frames from the Car Crash Dataset and quantised it to 8-bit integers, so it runs on the Coral's Edge TPU in about 11 ms per frame.
+- **Frame differences as a motion signal.** Each frame's features are combined with how much it changed from the previous frame, a cheap replacement for the motion features of the original paper.
+- **A small LSTM over 10 frames.** The Edge TPU is not suited to recurrent networks, so the LSTM runs on the board's CPU as a plain NumPy computation. At about 68 ms per window, it is the slowest step.
+
+On the test set, the model catches 81% of crashes, with false alarms on about 7% of normal driving footage. Training was done on a GPU in Google Colab.
+
+
+
+
+## FILE: src/content/posts/data_mining.mdx
+
+---
+title: "Data Mining"
+description: "Four projects on real data: what grocery shoppers buy together, which movies to recommend, what forum posts are about, and who earns more."
+date: "2026-06-30"
+type: university
+tags: ["Python", "pandas", "scikit-learn", "DuckDB", "mlxtend", "Surprise", "gensim", "NLTK", "LangChain", "SHAP"]
+thumbnail: /images/posts/data_mining.webp
+---
+
+Four individual assignments for the Data Mining course at the University of Antwerp, each on a different part of the field and each on a real dataset. Every assignment below links to its code and report.
+
+- **[Frequent pattern mining](https://github.com/ArneDePeuter/UA-2026-Frequent-Pattern-Mining).** Association rules on the order history of an online grocery store with 206,209 customers. Sampling individual orders would have broken up each customer's buying habits, so I sampled whole customers instead: 2,999 loyal ones with at least 15 orders, about 100,000 orders in total, queried from DuckDB. Mining these with Apriori surfaced rules such as organic raspberries → organic strawberries (lift 2.84), and patterns over the day: morning shoppers head for fresh fruit and yoghurt, afternoon shoppers for vegetables.
+- **[Recommender systems](https://github.com/ArneDePeuter/UA-2026-Recommender-Systems).** Six collaborative filtering models on a movie ratings dataset, from a simple baseline and k-nearest neighbours to SVD, SVD++ and NMF, each tuned with cross-validated grid search. They were nearly identical at predicting ratings, but NMF clearly won on precision and recall in the top 10, which is what matters when you recommend ten movies. New users without any ratings get a fallback: popular movies, with recent ratings counting more.
+- **[Clustering and anomaly detection](https://github.com/ArneDePeuter/UA-2026-Clustering-Anomaly-Detection).** 2,164 unlabelled forum posts whose topics had to be recovered. TF-IDF alone barely formed clusters, because it treats words like "car" and "automobile" as unrelated, so I combined Word2Vec embeddings with TF-IDF weighting. K-means then split them into six clusters, such as ice hockey, graphics help and second-hand listings, labelled automatically by a small LangChain workflow with an LLM. To find the 50 posts that came from an unsafe website, I combined two signals: how far a post's meaning is from the rest, and an Isolation Forest on writing style, such as character entropy, repetition and contact details.
+- **[Classification](https://github.com/ArneDePeuter/UA-2026-Classification).** Predicting high or low income from census data with decision trees and random forests. Tuning brought the gap between training and validation accuracy down from 0.25 to 0.03, and the final random forest uses half of the 32 features without losing anything (78.3% accuracy, AUC 0.855). Explaining it with SHAP showed a problem: the model leaned heavily on being a husband, which effectively counts gender twice. It predicted a 31-point income gap between men and women where the data only had 21, and the report proposes three ways to fix that.
 
 
 
@@ -140,28 +259,52 @@ The ML pipeline is inspired by the **Dynamic-Spatial-Attention RNN (DSA-RNN)** f
 
 ---
 title: "Deppy"
-description: "A dependency executor for Python that empowers developers to design, build, and execute DAGs"
+description: "My first clean Python library: describe a pipeline as a graph of dependencies, and Deppy runs whatever can run at the same time in parallel."
 date: "2025-06-14"
-tags: ["Python", "Library", "DAG"]
-repo: https://github.com/ArneDePeuter/deppy
-thumbnail: https://upload.wikimedia.org/wikipedia/commons/4/4d/Ball_python_lucy.JPG
+type: personal
+tags: ["Python", "asyncio", "dlt", "pytest"]
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/deppy
+  - label: Package on PyPI
+    url: https://pypi.org/project/dep-python/
+thumbnail: /images/posts/deppy.webp
 ---
 
-## Overview
+Deppy is a personal project, published on PyPI as `dep-python`. It came out of my work on data pipelines with [dlt](https://dlthub.com), a Python library for loading data. In dlt, each step takes its data from one previous step, so a pipeline grows like a tree. Real pipelines often don't fit that shape: a step may need results from several earlier steps, sometimes from much further back. I thought this could be modelled better, so I built my own.
 
-Deppy is a lightweight Python library for building and executing dataflow pipelines using Directed Acyclic Graphs (DAGs). It allows developers to define dependencies between tasks and execute them efficiently.
-This library is published on pypi for public use.
+## How it works
 
-## Motivation
+In Deppy, a pipeline is a graph. Each step is a plain Python function, and each edge says which result goes into which argument. A step can depend on any number of earlier steps, and an edge can be marked as a loop, which runs the next step once for every item in a list:
 
-While Python offers powerful tools like async and multithreading. Deppy was created to provide a simple abstraction for constructing and executing data pipelines, making concurrent execution more accessible without requiring deep knowledge of async programming or multithreading.
+```python
+from deppy import Deppy
 
-## Key Features
+def get_list():
+    return ["world!", "everyone!", "deppy!"]
 
-- DAG-based pipeline definition
-- Automatic dependency resolution between tasks
-- Efficient execution using async primitives
-- Parallel execution where possible
+def say_hello(to):
+    return f"Hello {to}"
+
+deppy = Deppy()
+get_list_node = deppy.add_node(func=get_list)
+say_hello_node = deppy.add_node(func=say_hello)
+deppy.add_edge(get_list_node, say_hello_node, input_name="to", loop=True)
+
+result = deppy.execute()
+print(result.query(say_hello_node))  # ['Hello world!', 'Hello everyone!', 'Hello deppy!']
+```
+
+Deppy works out the order from the graph, and runs every step that doesn't depend on another at the same time. Functions can be normal or async, and slow normal functions can be moved to a thread with one flag, so you get concurrency without writing any async code yourself. The graph can also be drawn, which helps when debugging a pipeline.
+
+On top of that, Deppy has:
+
+- **Blueprints**, a way to define a pipeline as a class, with its settings, secrets and objects such as API clients declared up front.
+- **A dlt helper** that turns a blueprint into a dlt source, so a Deppy pipeline can be used inside any dlt project.
+
+## Building a library properly
+
+Deppy was never really used in production, but it was my first clean library, and I treated it like one: full test coverage, documentation with examples, optional extras for the helpers that need other packages, and 18 releases on PyPI.
 
 
 
@@ -170,34 +313,53 @@ While Python offers powerful tools like async and multithreading. Deppy was crea
 
 ---
 title: "Software Graphics Engine"
-description: "A CPU-based rendering engine"
+description: "A 3D renderer written from scratch in C++ that runs entirely on the CPU, from projection and depth to lighting and shadows."
 date: "2023-06-01"
-tags: ["UAntwerpen", "C++"]
-thumbnail: https://github.com/ArneDePeuter/UA-2023-GraphicsEngine/raw/main/readmeFiles/spec2.png
-repo: https://github.com/ArneDePeuter/UA-2023-GraphicsEngine
+type: university
+tags: ["C++", "CMake"]
+thumbnail: /images/posts/graphicsengine.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/UA-2023-GraphicsEngine
 ---
 
-## Overview
+A solo project for the Computer Graphics course in my first year at the University of Antwerp. The engine turns a scene description into an image, and does all of it on the CPU, without OpenGL or a graphics card: every line, triangle and pixel is computed by my own code. Scenes are described in small configuration files, and the result is written out as an image.
 
-This project is a software-based graphics engine built for the Computer Graphics course at the University of Antwerp.
+## Math first
 
-Instead of relying on GPU APIs like OpenGL, the engine implements the full rendering pipeline on the CPU. It generates 2D images from 3D scenes, focusing on fundamental graphics concepts such as projections, lighting, and visibility.
+Every feature started with understanding the math behind it, and that took a lot of work. Moving and rotating objects means transformation matrices. Turning a 3D scene into a 2D image means a perspective projection from the camera's point of view. Deciding which surface is in front needs a z-buffer, which keeps the depth of the closest surface for every pixel. Lighting depends on surface normals and on how light reflects off a surface, and shadows mean looking at the scene from each light's point of view and transforming every point back and forth between the two.
 
-## Features
+It was also the most fun project of that year, because it's so visual: as soon as the math was right, you could see it in the image, and when it wasn't, you could see that too.
 
-- 2D and 3D L-systems (including bracketed systems)
-- Wireframe rendering and line drawing
-- Z-buffering (lines and triangles)
-- 3D object generation (Platonic solids, spheres, cylinders, etc.)
-- Fractal generation (e.g., Menger sponge, Buckyball)
-- Lighting model:
-  - Ambient lighting
-  - Diffuse lighting (directional + point lights)
-  - Specular highlights
-- Shadow computation
-- 3D transformations and projections
-- INI-based scene configuration
+## What it renders
 
+- **L-systems**: plants and fractal curves grown from a few rewriting rules, in 2D and 3D, with branching and random variation.
+- **3D objects**: cubes and the other Platonic solids, spheres, cylinders, cones and tori, models loaded from OBJ files, and fractals such as the Menger sponge and a fractal buckyball.
+- **Depth**: wireframes and filled triangles, both drawn with a z-buffer, and clipping against the camera's near and far planes.
+- **Lighting**: ambient light, diffuse light from directional lights and point lights, and specular highlights.
+- **Shadows**: for every light, the engine renders the scene from the light's position into a depth map, and then checks for every pixel whether the light can actually reach it.
+
+<div class="not-prose my-8 grid grid-cols-2 gap-4">
+  <figure>
+    <img src="/images/posts/graphicsengine/lsystem.webp" alt="A branching L-system" class="aspect-square w-full rounded-[4px] border border-rule bg-black object-contain" loading="lazy" />
+    <figcaption class="mt-2 text-[0.85rem] text-muted">A branching L-system</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/posts/graphicsengine/bear.webp" alt="A model loaded from an OBJ file, as a wireframe" class="aspect-square w-full rounded-[4px] border border-rule bg-black object-contain" loading="lazy" />
+    <figcaption class="mt-2 text-[0.85rem] text-muted">A model loaded from an OBJ file, as a wireframe</figcaption>
+  </figure>
+</div>
+
+<div class="not-prose my-8 grid grid-cols-2 gap-4">
+  <figure>
+    <img src="/images/posts/graphicsengine/shadows.webp" alt="Linked tori with lighting and shadows" class="aspect-square w-full rounded-[4px] border border-rule bg-black object-contain" loading="lazy" />
+    <figcaption class="mt-2 text-[0.85rem] text-muted">Linked tori with lighting and shadows</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/posts/graphicsengine/menger.webp" alt="A Menger sponge with diffuse and specular light" class="aspect-square w-full rounded-[4px] border border-rule bg-black object-contain" loading="lazy" />
+    <figcaption class="mt-2 text-[0.85rem] text-muted">A Menger sponge with diffuse and specular light</figcaption>
+  </figure>
+</div>
 
 
 
@@ -205,26 +367,76 @@ Instead of relying on GPU APIs like OpenGL, the engine implements the full rende
 ## FILE: src/content/posts/in2facts.mdx
 
 ---
-title: "Internship at In2Facts"
-description: "A summary of my internship at In2Facts."
-date: "2026-04-08"
-work: true
-tags: ["Internship", "In2Facts", "DLT"]
-thumbnail: https://www.cordacampus.com/wp-content/uploads/2023/05/image001.png
+title: "Software engineering at In2Facts"
+description: "Two years of part-time work: EV charging for the energy sector, data pipelines for the data team, and an AI assistant for school planning."
+date: "2025-06-30"
+type: work
+tags: ["Python", "FastAPI", "dlt", "MCP", "Docker", "PostgreSQL", "Azure", "LangChain"]
+thumbnail: /images/posts/in2facts.png
+thumbnailFit: contain
 ---
 
-During my internship at In2Facts, I worked on a variety of projects spanning data engineering and backend development.
+From 2023 to 2025 I worked part-time at In2Facts alongside my studies. Sometimes that meant two weeks in a row, sometimes one or two days a week. I mostly worked on my own, with Eric Pieters as my mentor and project manager, and the company's data analysts as my closest colleagues and often my users.
 
-At the start of my internship, I contributed to a client project in the energy sector. I was responsible for designing an API and database system to support EMSP and CPO use cases. This involved data modeling, validation, and API design, giving me a strong foundation in building structured and reliable backend systems.
-In addition, I worked on a project related to imbalance steering in the energy domain. The goal was to dynamically control EV charging behavior based on real-time price signals, enabling more efficient energy usage.
+## Energy: EV charging (2023)
 
-I also worked on internal data projects, supporting data analysts who required efficient access to data. For this, I developed multiple ETL pipelines and created reusable utility libraries that are still in use within the company today. During this work, I gained hands-on experience with DLT Hub and contributed improvements to its repository. This part of the internship involved a lot of experimentation and significantly deepened my understanding of ETL processes and data workflows.
+- **Imbalance steering.** My first project: a service that adjusts how electric vehicles charge based on real-time electricity prices, so charging shifts to the moments when power is cheaper. It combines public electricity market prices with data from the charging platforms and runs in Docker. I wrote nearly all of it.
+- **OCPI API.** OCPI is the open standard that charging point operators and mobility providers use to exchange data about chargers, sessions and tariffs. Together with Eric and a colleague, I built the provider side of it as a FastAPI service with a SQL database and migrations.
 
-Finally, as part of an internship project in collaboration with the University of Antwerp, I implemented a chatbot using the MCP protocol. The system was designed to assist with scheduling and teacher allocation in a school environment.
+## Data engineering (2024)
 
-Overall, this internship provided exposure to real-world engineering challenges and allowed me to develop practical skills in API design, data engineering, and system integration.
+The data analysts needed data from several business platforms, such as accounting and reporting tools. I started by writing these pipelines in plain Python with dlt. Along the way I noticed how much of that code would be repeated for every new source, so I pulled the reusable parts into a library: **Configsource**. With it, you describe a pipeline in configuration rather than code, by chaining steps such as querying a database, calling an API for every result and processing the response, with incremental loading. Developers write a toolbox of reusable functions once, and the configuration combines them, so new pipelines need little or no code. The pipelines were then built on it. I kept its test coverage at 100%.
 
-**Special thanks to Eric Pieters for the opportunity and guidance throughout this experience.**
+Along the way I ran into a limitation in dlt itself: request headers could not depend on parameters. I [proposed the feature](https://github.com/dlt-hub/dlt/issues/2071) and wrote a first implementation. After discussing it with the maintainers, they chose a different design, which shipped in dlt 1.9.0.
+
+## AI assistant for school planning (2025)
+
+My bachelor's individual project, done at In2Facts. Primary schools in Flanders receive their teaching hours through official letters from the government, and the school leader then has to divide those hours among the teachers, within the rules. I built a system where they can do that by chatting with an AI assistant:
+
+- **Reading the letters.** Azure Document Intelligence recognises which kind of letter a PDF is and extracts the allocated hours, tested against real letters.
+- **Planning.** A constraint solver divides the hours over the teachers, taking into account their working hours, qualifications, priority and absences.
+- **Regulations.** The education regulations are crawled into a vector database, so the assistant can look up the rules.
+- **Connecting it.** An MCP server gives the assistant access to the planning data, the solver and the regulations. Behind it run several FastAPI services with PostgreSQL, and a React front end.
+
+It worked well in the demo, which I was proud of.
+
+**Thanks to Eric Pieters for the opportunity and guidance throughout.**
+
+
+
+
+## FILE: src/content/posts/modelling_simulation.mdx
+
+---
+title: "Modelling & Simulation"
+description: "Modelling heating systems, factories and traffic precisely enough to simulate them, verify them and generate code from them."
+date: "2025-12-12"
+type: university
+tags: ["Python", "Modelica", "C", "Jinja", "PythonPDEVS", "pyCBD", "muMLE"]
+thumbnail: /images/posts/modelling_simulation.webp
+---
+
+Two master's courses at the University of Antwerp revolved around one idea: describe a system precisely enough as a model, and you can simulate it, check it, or generate code from it. Each assignment below links to its code.
+
+## Modelling of software-intensive systems
+
+Each assignment used a different formalism for a different kind of system. I made the first one on my own and the other four together with Patryk Pilichowski.
+
+- **[Heating control in Modelica](https://github.com/ArneDePeuter/UA-2025-MOSIS-Modelica-Heating-Control).** I modelled a hydronic heating system, calibrated its thermal conductance against reference data, and replaced a bang-bang controller with a PID controller. Searching for the best PID parameters took an hour, so I parallelised the search and brought it down to 10 to 20 minutes. A stricter cost function then removed the initial temperature overshoot.
+- **[From block diagrams to C](https://github.com/ArneDePeuter/UA-2025-MOSIS-CBD-Code-Generation).** A code generator that turns Causal Block Diagrams into C through Jinja templates. It builds a dependency graph per time step and uses Tarjan's algorithm to order the blocks and detect algebraic loops. The generated C gives the same results as the Python simulator and runs 49 to 221 times faster, depending on the step size.
+- **[Traffic as Petri nets](https://github.com/ArneDePeuter/UA-2025-MOSIS-Petri-Net-Traffic).** Models of an intersection and a roundabout, with priority and fairness rules so that no direction waits forever, checked with simulation traces and reachability analysis.
+- **[A digital watch as a Statechart](https://github.com/ArneDePeuter/UA-2025-MOSIS-Statechart-Digital-Watch).** Time, chronometer, alarm and edit modes, built up one requirement at a time, with the timing requirements checked in metric temporal logic.
+- **[A factory as a DEVS model](https://github.com/ArneDePeuter/UA-2025-MOSIS-DEVS-Factory-Simulation).** A discrete-event model of a production line: products are generated, routed to batching machines and collected. We used it to answer an investment question: buy extra machines, double their batch size, or double their speed? Doubling the batch size gave the lowest average and maximum flow times (109 and 184 minutes), while extra machines cut the queues the most. Which option is best in the end depends on what each one costs, and that is something the model cannot tell you.
+
+## Model driven engineering
+
+All four assignments build on one domain, a dungeon RPG, and each one adds a layer:
+
+1. **[A modelling language](https://github.com/ArneDePeuter/UA-2025-MDE-RPG-Metamodel).** A metamodel for worlds, levels, tiles, doors, keys and objectives, with constraints such as "doors connect different levels" and "objectives are worth at most 100 points together". Valid and invalid example models show that the conformance checker catches each violation.
+2. **[Behaviour in code](https://github.com/ArneDePeuter/UA-2025-MDE-RPG-Simulator).** A runtime metamodel and a simulator in Python that plays the game: moving, fighting, traps, keys and doors.
+3. **[Behaviour as rules](https://github.com/ArneDePeuter/UA-2025-MDE-RPG-Graph-Transformation).** The same game logic rewritten as prioritised graph transformation rules instead of code.
+4. **[Model transformation](https://github.com/ArneDePeuter/UA-2025-MDE-RPG-to-Petri-Net).** Fourteen rules that translate a game into a Petri net, which then runs on its own Petri net semantics.
+
 
 
 
@@ -232,47 +444,157 @@ Overall, this internship provided exposure to real-world engineering challenges 
 
 ---
 title: "Pacman"
-description: "Pacman game with working ghosts"
-date: "2024-01-7"
-tags: ["UAntwerpen", "C++", "Game", "A*"]
-thumbnail: https://media.wired.com/photos/59344068a88f414d9a8c9e97/3:2/w_2560%2Cc_limit/pacman10_gameplay-highres.png
-repo: https://github.com/ArneDePeuter/UA-2024-Pacman
+description: "Pac-Man in C++, with ghosts that hunt you down using A* pathfinding, and the game logic in its own library, fully separate from the graphics."
+date: "2024-01-07"
+type: university
+tags: ["C++", "SFML", "CMake"]
+thumbnail: /images/posts/pacman.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/UA-2024-Pacman
 ---
 
-## Overview
+A solo project for the Advanced Programming course at the University of Antwerp. The goal wasn't just a working game, but a well-designed one: modern C++17, smart pointers instead of manual memory management, and design patterns used where they actually help.
 
-This project is a Pacman game implemented in C++ as part of the Advanced Programming course at the University of Antwerp.
+## Logic and graphics, fully separate
 
-The game features AI-controlled ghosts using the A* pathfinding algorithm. It applies modern C++ practices and emphasizes clean architecture and separation of concerns.
+The project is split in two. The game logic is a standalone library with no idea how it will be drawn: the maze, Pac-Man, the ghosts, the dots, the score and the levels. On top of it, a separate front end built with SFML draws the game and handles input.
 
-Key design aspects include:
-- Use of smart pointers for memory management
-- Application of design patterns such as Observer and Model-View-Controller (MVC)
-- Clear separation between game logic and rendering
+The two are connected with the Observer pattern: when something happens in the game, such as Pac-Man moving or a ghost changing state, the logic sends an event, and the views listening for it update themselves. Factories create the levels and their views, so the logic never has to know about SFML. In principle, the same library could power a completely different front end.
 
-The core game logic is implemented as a reusable Pacman library, while a custom UI system is built on top to handle rendering and interaction.
+## Ghosts with A*
+
+The maze is turned into a graph of path nodes, which the ghosts move along. Each ghost switches between states:
+
+- **Scatter**: wander around along random routes.
+- **Chase**: hunt down a target with A* pathfinding. Blinky, the red ghost, goes straight for Pac-Man's position.
+- **Feared**: after Pac-Man eats a power dot, the ghosts slow down and flee back to where they started, and can be eaten.
+- **Killed**: an eaten ghost finds its way back to the respawn point with A*, and then rejoins the game.
+
+## The rest of the game
+
+The front end is a state machine with a main menu, level select, name input, the game itself, a pause screen, a game over screen and a leaderboard that's saved between sessions. Levels are loaded from JSON files, so a new maze doesn't need new code.
+
+
+
+
+## FILE: src/content/posts/portfolio.mdx
+
+---
+title: "Portfolio"
+description: "This website. Every project, job and course on it comes from content files, and the same files produce the share images and a plain-text version for AI assistants."
+date: "2026-04-08"
+type: personal
+tags: ["Astro", "MDX", "TypeScript", "Tailwind CSS", "Puppeteer", "sharp", "Vercel"]
+thumbnail: /images/posts/portfolio.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/Content-Based-Portfolio
+---
+
+This is the code behind the website you're reading. I wanted a portfolio that stays up to date without effort, so nothing about me is written into the pages themselves. Everything comes from content files, and the site is built from those.
+
+## Content, not code
+
+There are four kinds of content:
+
+- **Projects** are MDX files: Markdown with a short header for the title, date, type, technologies and links.
+- **The timeline** of education and work is one small JSON file per entry.
+- **Personal info**, such as my bio, contact links and tech stack, lives in a single JSON file.
+- **My CV** has a JSON file of its own, because it has to fit on one page.
+
+Adding a project means adding one file. The content is checked against a schema when the site is built, so a missing date or a malformed link fails the build instead of ending up on the site.
+
+## One source, several outputs
+
+Because all content lives in one place, the same files are reused for more than the website:
+
+- **A CV as PDF**, built from its own file plus my name and contact details, and rendered with Puppeteer.
+- **Share images** for the home page and every project, generated with sharp, so a link shared on LinkedIn or in a chat shows the right title and picture.
+- **An llms.txt file**: a plain-text summary of the whole site, so an AI assistant can be pointed at one URL and get everything.
+
+## Design
+
+The site has a light and a dark theme that follow the system setting, and a layout that uses the full width of the screen. It's built with Astro, which turns everything into static pages with very little JavaScript, styled with Tailwind CSS, and hosted on Vercel.
+
 
 
 
 ## FILE: src/content/posts/rbfa.mdx
 
 ---
-title: "Bachelors thesis: RBFA chatbot"
-description: "A multipurpose chatbot for the royal belgian football association"
+title: "Bachelor's thesis: RBFA platform"
+description: "A football analysis platform for the Royal Belgian Football Association, built by about 40 students. I worked on the foundation the whole team built on."
 date: "2025-06-01"
-tags: ["UAntwerpen", "Python", "RBFA"]
-thumbnail: https://i.vimeocdn.com/video/1661263705-04ce014077fd3f4424e07f1c5fa7bbcbf863676e9d964a068888c879a2a47998-d?f=webp
+type: university
+tags: ["Python", "Flask", "PostgreSQL", "SQLAlchemy", "Docker", "GitLab CI", "LlamaIndex", "Ollama"]
+thumbnail: /images/posts/rbfa.webp
 ---
 
-For my bachelor’s thesis at University of Antwerp, I worked on a large-scale group project with around 40 computer science students. It was the first time we tackled something of this size, which made coordination and structure a significant part of the challenge.
+My bachelor's thesis at the University of Antwerp: a platform for the Royal Belgian Football Association, built from February to May 2025 by about 40 computer science students. The work was split over groups, each owning a part of the system: video analysis, player and match statistics, user management, and a chatbot as the central way to ask questions about all of it. Because of an NDA I can't share the code, but I can describe my part.
 
-Within the team, I naturally took on a leadership role, while not the main lead, I was one of the more experienced members helping guide decisions and progress.
+## What I built
 
-The project itself was developed in collaboration with the Royal Belgian Football Association. The platform combined multiple components, including user management, video analysis, and a player database. At its core was a chatbot designed as a central access point, allowing users to query different parts of the system through a unified interface.
+- **The video service.** I set up its API structure and database migrations at the start, so others could build the actual features on top of it.
+- **A shared database library.** One package with the database models that every service uses, so a change to the data model reaches all services at once. I kept it backwards compatible, so no other group's service broke when it changed.
+- **The pipeline and Docker setup.** I reworked the Dockerfiles and set up the GitLab pipeline that automatically checks every service and the front end, plus a script to run the same checks locally before pushing. Everyone's work went through it.
+- **Faster statistics.** The statistics page computed each player's numbers with separate queries, which took 5 to 10 seconds. I moved them into subqueries within a single SQL query, with the sorting done in the database, which brought it down to milliseconds.
+- **Cleaning up.** Near the end, I migrated identifiers from strings to integers across the back end.
 
-Due to NDA restrictions, I cannot share the repository or go into full technical detail. However, the system was built as a production-grade microservices architecture backed by a PostgreSQL database. The backend integrated data mining pipelines, computer vision models based on YOLO, and RAG workflow orchestration using LlamaIndex.
+## Making the chatbot stable
 
-Overall, the project was a strong introduction to working on complex, distributed systems in a large team setting, with an emphasis on real-world constraints and collaboration.
+My group's focus was getting the chatbot to work reliably, which was hard: it had to run on small local models such as Llama 3.2, on CPU, without a GPU. One model handling everything was not reliable enough, so I set up the chatbot as a set of LlamaIndex workflows: a main workflow that works out what the user is asking and routes it to a specialised workflow for database queries, graphs or summaries. I wired this into the chatbot API, replacing the earlier implementation, and teammates then built and tuned the individual steps on top of it, each of which could be tested on its own. I also added authentication to the chatbot service, the summarising workflow, and an option to connect the chatbot through MCP.
+
+## Helping the team
+
+Besides writing code, I spent a lot of time helping teammates. I explained the Docker and pipeline setup, debugged their services with them, and explained concepts they hadn't worked with yet: how tool calling works for LLMs, how LlamaIndex fits together, and the intuition behind vector databases.
+
+
+
+
+## FILE: src/content/posts/research.mdx
+
+---
+title: "Research: coding agents and decisions"
+description: "My current research project, and the master's thesis that builds on it: when coding agents work on a project across many sessions, how does each new session know which decisions still hold?"
+date: "2026-11-13"
+type: university
+ongoing: true
+tags: ["LLMs", "Coding agents"]
+thumbnail: /images/posts/research.webp
+---
+
+I'm currently doing my research project at the University of Antwerp, supervised by Prof. Serge Demeyer (promotor) and Jarne Besjes, and my master's thesis will build further on it. Both are about one question, which I came up with myself: it was something I kept thinking about while working with coding agents, and only later did I find out it is an active research field.
+
+## The problem
+
+Coding agents now write a large share of code, and a project is rarely finished in one go. It is built over many sessions, and each session starts with little more than the code and whatever context it is given.
+
+Along the way, a lot gets decided: which library to use, how errors are handled, a convention the developer asked for, a part of the code that must not change. Those decisions also change: a later session can overrule an earlier one. And many of them are not visible in the code alone.
+
+So a new session has to work out which decisions still hold. If it misses one, it quietly undoes something the developer asked for. If it follows one that was overruled, it brings back something that was dropped on purpose.
+
+Agents already have ways to carry context from one session to the next, such as summaries of earlier conversations, instruction files and memory features. How well these keep an agent on the decisions that are still in force is not well understood.
+
+## Two questions
+
+The research project measures what exists today; the thesis then builds on it.
+
+- **Research project (now):** how well do existing context strategies keep coding agents on the decisions in force across sessions?
+- **Master's thesis (next):** can a dedicated decision memory do better than these strategies, and which of its properties make the difference?
+
+## What it teaches me
+
+Doing research on this is quite the experience. Answering one question touches almost every part of the field at once:
+
+- **Coding harnesses:** how agents such as Codex and Claude Code are built around a model, and what they keep between sessions.
+- **Context strategies:** the different ways to hand an agent its past, and what each one loses along the way.
+- **Benchmarking:** how to measure an agent fairly, so that a score means what you think it means.
+- **Building datasets:** turning real projects into test cases that are realistic, but still have a clear right answer.
+- **Doing research:** making every choice on purpose, writing it down, and being honest about what the numbers do and don't show.
+
+The research is ongoing; I'll write more here once there are results to share.
+
 
 
 
@@ -280,30 +602,32 @@ Overall, the project was a strong introduction to working on complex, distribute
 
 ---
 title: "Solarin"
-description: "An Online Idle Strategy Game with real-time interactions and complex game logic."
+description: "A multiplayer strategy game in a shared galaxy that keeps running when you log off. I worked mostly on the back end: generating the world, live notifications, and testing."
 date: "2024-06-03"
-tags: ["UAntwerpen", "Game"]
-repo: https://github.com/ArneDePeuter/UA-2024-Solarin
-thumbnail: https://github.com/ArneDePeuter/UA-2024-Solarin/blob/main/docs/docs.dev/images/fleet.png?raw=true
+type: university
+tags: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "WebSockets", "pytest", "GitHub Actions", "React"]
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/UA-2024-Solarin
+thumbnail: /images/posts/solarin.webp
 ---
 
-## Overview
+A project for the Programming Project Databases course at the University of Antwerp, in a team of five. Over one semester we built Solarin, a multiplayer strategy game set in space. Players spawn on a planet, build cities, gather resources, train armies, trade, form alliances and fight each other. The world is shared and persistent: production, training and army movements keep going while you're offline, so everything about the game lives in the database.
 
-Solarin is a multiplayer idle strategy game developed for the *Programming Project Databases* course at the University of Antwerp. 
-The project focuses on designing a scalable backend system that supports real-time interactions, persistent game state, and complex game mechanics.
+## My part
 
-Players manage a space civilization by building cities, gathering resources, training armies, and interacting with other players in a shared game world.
+I worked mostly on the back end, built with FastAPI and PostgreSQL:
 
-## Key Features
+- **The structure of the back end.** I set up how the back end was organised: one router per feature, such as chat or spawning, and all database queries in separate access methods that are tested on their own, apart from the endpoints that use them. The rest of the team built their features in the same way.
+- **Testing.** I set up the first GitHub Actions workflow that runs the back-end tests, and the setup that lets the tests run against a real PostgreSQL database. I wrote tests for spawning, alliances and armies.
+- **Generating the world.** Each planet's surface is generated with a Voronoi diagram: random points are scattered over the map, and every point becomes a region with the area closest to it. Each region gets a type that fits the planet, such as desert or arctic. I built this from the back end through to drawing the map in the front end. New planets are placed in the galaxy along a Fibonacci spiral, using the golden angle, so it grows evenly outward from its centre however many planets there are.
+- **Spawning.** When you log in, the game sends you to your last planet, to a recently created one, or generates a new one, with starting resources for new players.
+- **Live updates.** A global WebSocket connection that delivers notifications, such as a combat result or game over, to the right player as they happen, and live updates for the queue of units in training. I also wrote the first version of the chat, including loading its history.
+- **Database tools.** A "snapshotter" that saves the entire database to a file and loads it back, inserting the tables in the right order so foreign keys never break; a script to fill the database with test data; and a setting that makes every timer in the game instant, for testing and demos.
 
-- Idle mechanics based on time-driven resource production and actions
-- City management with buildings, upgrades, and production systems
-- Army system with movement, combat, and merging
-- Procedurally generated planets and regions
-- Multiplayer features including trading, alliances, and chat
-- Real-time updates using WebSockets
-- Authentication with JWT and secure password hashing
-- Fully database-driven architecture using PostgreSQL
+Beyond my own code, a lot of the work was shared: we discussed and designed features together as a team, reviewed each other's pull requests, and agreed on conventions so five people could work on the same code base.
+
+The project was also heavily documented: every feature has its own page, which we combined into one document for the final hand-in.
 
 
 
@@ -312,43 +636,114 @@ Players manage a space civilization by building cities, gathering resources, tra
 
 ---
 title: "String Art"
-description: "String and nail art generator"
-date: "2023-7-23"
-tags: ["Python", "Art", "4Fun"]
-thumbnail: https://github.com/ArneDePeuter/StringArt/blob/main/output/obamaman.jpg?raw=true
-repo: https://github.com/ArneDePeuter/StringArt
+description: "A summer project for fun: turning a photo into string art, a portrait made from one long thread wound around nails on a circle."
+date: "2023-07-23"
+type: personal
+tags: ["Python", "NumPy", "scikit-image", "Pillow"]
+thumbnail: /images/posts/stringart.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/StringArt
 ---
 
-Generate string art from images using a greedy algorithm that simulates wrapping thread between nails on a circular board.
+A small project I did for fun in the summer of 2023, just to be artsy with code. String art is a portrait made from a single long thread, wound back and forth between nails around a circular board. Up close it's just straight lines; from a distance the lines add up to a face.
 
-With the goal to generate such images:
-![img](https://blessgifters.com/cdn/shop/files/CreateYourOwnUniqueDIYStringArtPortrait.webp?v=1730918053)
+## How it works
 
-## Algorithm
+The program places 300 nails on a circle around the photo, turned into greyscale and inverted so the dark parts count most, and starts the thread at a random nail. Then it repeats one step, up to 10,000 times:
 
-1. **Preprocess**
-   - Resize image
-   - Convert to grayscale
+1. From the current nail, look at the straight line to every other nail.
+2. Score each line on how much dark area it covers: how dark it is on average, multiplied by the share of dark pixels along it. That favours lines that run through dark areas for their whole length, not just across one dark spot.
+3. Draw the best line, then erase it from the image, so the next lines go to the parts that aren't covered yet.
+4. Continue from the nail the thread just reached.
 
-2. **Initialize**
-   - Place `nail_amount` nails on a circle
-   - Set per-nail connection limit
+Each nail can hold at most 20 threads, and the total length of the thread can be limited, as it would be on a real board. Because every step continues from the last nail, the result is one unbroken thread: the list of nails, in order, is exactly what you'd follow to wind it by hand.
 
-3. **Greedy Step**
-   - For all valid nail pairs:
-     - Score line = sum of pixel intensities along line
-   - Pick best line
-   - Subtract intensity along that line
-   - Update nail connection counts
 
-4. **Repeat**
-   - Run for `n` iterations or until constraints are hit
 
-## Constraints
 
-- `max_connections`: max lines per nail  
-- `thread_length`: total available thread  
-- Pixel values are reduced and clamped ≥ 0  
+## FILE: src/content/posts/waggy.mdx
+
+---
+title: "Waggy"
+description: "A web app for sharing the family car: everyone logs their drives, and the fuel costs are split by the kilometres each person drove."
+date: "2026-12-18"
+type: personal
+tags: ["React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "TanStack Query", "Vercel"]
+thumbnail: /images/posts/waggy.webp
+---
+
+At home we share a car, and that raises the usual question: who pays for the fuel? Waggy answers it. Everyone logs their drives, whoever fills up logs the refuel, and the app works out who owes whom, based on the kilometres each person drove.
+
+It runs at waggy.depeuter.org and my family uses it. Registration is closed for now, so only we can sign in, and the code is private. The screenshots below show a made-up car with made-up people.
+
+<div class="post-phones not-prose" role="group" aria-label="Three phone screens" tabindex="0">
+  <img src="/images/posts/waggy/car.webp" width="780" height="1688" loading="lazy" alt="The car page: 44 925 km on a blue road sign, buttons to start a drive or log a refuel, and a red sign saying you owe Pieter €66.95" />
+  <img src="/images/posts/waggy/start.webp" width="780" height="1688" loading="lazy" alt="Starting a drive: the km on the dashboard, an optional flag such as School run, and who rides along" />
+  <img src="/images/posts/waggy/balance.webp" width="780" height="1688" loading="lazy" alt="The balance page: what you owe, a bar per person showing who owes and who is owed, and the latest payments" />
+</div>
+
+## Logging a drive
+
+You start a drive with the km on the dashboard and stop it with the new number. A drive can have a flag that says what it was for, like a school run or a holiday. If others ride along, you add them as passengers and the cost of that drive is shared.
+
+## Who owes whom
+
+Everyone in the car sees the same balance. Red means you owe money, green means you get money back. When you pay someone back you log it in the app, and it counts once the other person confirms it.
+
+## Stats
+
+The stats page shows the kilometres and the money spent on fuel per month, what everyone's kilometres were for, and who paid at the pump.
+
+![The stats page on a wide screen: km per month, money spent on fuel per month, and bars per person for what they drove and what they paid](/images/posts/waggy/stats.webp)
+
+## The design
+
+The look comes from road signs: blue for the car, red and green for money, yellow for something you need to check. It works on phone and desktop, in light and dark, and can be installed on your home screen.
+
+## Under the hood
+
+The front end is written in React and TypeScript, on top of Supabase and PostgreSQL. The database itself makes sure that you only see the cars you're a member of, and automated tests cover those rules and the cost split.
+
+
+
+
+## FILE: src/content/posts/what_is_out_there.mdx
+
+---
+title: "What Is Out There"
+description: "Where can I watch this, in my language, with every episode? A web app and command-line tool that asks all your streaming services in many countries at once."
+date: "2026-12-18"
+type: personal
+tags: ["Python", "asyncio", "httpx", "FastAPI", "Rich", "Docker"]
+thumbnail: /images/posts/what_is_out_there.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/what-is-out-there
+---
+
+With a VPN, "is it on Netflix here?" is the wrong question. The question I actually had was: where can I watch this anime with Japanese audio and English subtitles, with all 23 seasons, in any of the countries I can connect to? No site answers that, so I built a tool that does.
+
+![The web app: a question with blanks for the title and languages, then a table of countries where One Piece streams](/images/what-is-out-there-web.jpg)
+
+## One question, asked everywhere
+
+You fill in the blanks of a single sentence: the title, the audio and the subtitles you want. The tool then looks up every country on your list and every streaming service you use, in one go, and returns a table with a ★ next to the best place to watch.
+
+It also tells you why the other options fail. Instead of a silent no, you see "no English subtitles" or "only 4 of 23 seasons", so you know whether a country is close or useless.
+
+## How it works
+
+- **Two data sources.** TMDB says where a title streams in each country. The Streaming Availability API adds what TMDB doesn't know: the audio and subtitle languages, and which seasons are actually there. Only titles included in a subscription count, not rentals.
+- **Everything in parallel.** The searches and lookups run concurrently with asyncio and httpx, so asking dozens of countries doesn't mean waiting for them one by one.
+- **Careful with the quota.** The free plan of the Streaming Availability API allows 1,000 requests a month. One lookup costs one request per title, and every answer is cached for 24 hours, so repeating a search is free. The tool shows how many requests are left and when they reset.
+- **Ranking you can choose.** The best option is ranked level by level: first on episodes, then subtitles, audio, preferred countries and services. You can change the order, or put several criteria on the same level with weights.
+
+## Web app and command line
+
+The web app is a FastAPI back end with a single page, packaged in one Docker container, and it works on a phone too. The command-line tool shows the same results as a Rich table, can output JSON, and reads country lists and preferences from config files.
+
+![The same lookup in the terminal: a table of countries with Japanese audio, English subtitles and all 23 seasons](/images/what-is-out-there-cli.png)
 
 
 
@@ -357,8 +752,9 @@ With the goal to generate such images:
 
 {
   "title": "Bachelor Computer Science",
-"organization": "University of Antwerp",
-  "description": "Foundation of computer science",
+  "organization": "University of Antwerp",
+  "organizationUrl": "https://www.uantwerpen.be/en",
+  "description": "Graduated with distinction (72%). I worked alongside my studies, so I finished my last courses during my first master's year.",
   "start": "2022-09",
   "end": "2026-06",
   "category": "education"
@@ -366,11 +762,13 @@ With the goal to generate such images:
 
 
 
+
 ## FILE: src/content/timeline/bachelor_ing.json
 
 {
   "title": "Bachelor Industrial Engineering Electronics-ICT",
-"organization": "University of Antwerp",
+  "organization": "University of Antwerp",
+  "organizationUrl": "https://www.uantwerpen.be/en",
   "description": "Stopped after 1 year to switch to Computer Science because I wanted to focus more on software development.",
   "start": "2021-09",
   "end": "2022-06",
@@ -379,11 +777,13 @@ With the goal to generate such images:
 
 
 
+
 ## FILE: src/content/timeline/highschool.json
 
 {
   "title": "High School",
-"organization": "Sint-Jozefcollege Turnhout",
+  "organization": "Sint-Jozefcollege Turnhout",
+  "organizationUrl": "https://www.sjt.be/",
   "description": "ASO, maths & sciences",
   "start": "2015-09",
   "end": "2021-06",
@@ -392,15 +792,21 @@ With the goal to generate such images:
 
 
 
+
 ## FILE: src/content/timeline/in2facts.json
 
 {
-  "title": "Internship @In2Facts",
-  "description": "Worked in a team environment as a software engineering intern.",
+  "title": "Software engineer (part-time)",
+  "organization": "In2Facts",
+  "organizationUrl": "https://www.in2facts.com/",
+  "description": "Built EV charging services for the energy sector, data pipelines for the data team, and an AI assistant for school planning.",
   "start": "2023-06",
   "end": "2025-06",
-  "category": "work"
+  "category": "work",
+  "relatedPost": "in2facts",
+  "relatedPostLabel": "Read about my work there"
 }
+
 
 
 
@@ -409,9 +815,11 @@ With the goal to generate such images:
 {
   "title": "Master Computer Science: Data science & AI",
   "organization": "University of Antwerp",
+  "organizationUrl": "https://www.uantwerpen.be/en",
   "description": "Focus on software engineering, data science, machine learning, and AI.",
   "start": "2025-09",
   "end": "present",
   "category": "education"
 }
+
 
