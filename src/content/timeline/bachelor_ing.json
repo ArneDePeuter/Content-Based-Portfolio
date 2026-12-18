@@ -1,6 +1,7 @@
 {
   "title": "Bachelor Industrial Engineering Electronics-ICT",
-"organization": "University of Antwerp",
+  "organization": "University of Antwerp",
+  "organizationUrl": "https://www.uantwerpen.be/en",
   "description": "Stopped after 1 year to switch to Computer Science because I wanted to focus more on software development.",
   "start": "2021-09",
   "end": "2022-06",

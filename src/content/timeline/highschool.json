@@ -1,6 +1,7 @@
 {
   "title": "High School",
-"organization": "Sint-Jozefcollege Turnhout",
+  "organization": "Sint-Jozefcollege Turnhout",
+  "organizationUrl": "https://www.sjt.be/",
   "description": "ASO, maths & sciences",
   "start": "2015-09",
   "end": "2021-06",

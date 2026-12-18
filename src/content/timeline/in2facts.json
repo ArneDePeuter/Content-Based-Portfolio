@@ -1,7 +1,11 @@
 {
-  "title": "Internship @In2Facts",
-  "description": "Worked in a team environment as a software engineering intern.",
+  "title": "Software engineer (part-time)",
+  "organization": "In2Facts",
+  "organizationUrl": "https://www.in2facts.com/",
+  "description": "Built EV charging services for the energy sector, data pipelines for the data team, and an AI assistant for school planning.",
   "start": "2023-06",
   "end": "2025-06",
-  "category": "work"
+  "category": "work",
+  "relatedPost": "in2facts",
+  "relatedPostLabel": "Read about my work there"
 }
