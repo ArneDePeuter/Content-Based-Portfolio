@@ -1,0 +1,148 @@
+{
+  "headline": "Computer Science Master's Student | AI and Software Engineering",
+  "citizenship": "Belgian and US citizen",
+  "links": [
+    {
+      "label": "linkedin.com/in/arne-de-peuter",
+      "url": "https://linkedin.com/in/arne-de-peuter"
+    },
+    {
+      "label": "github.com/ArneDePeuter",
+      "url": "https://github.com/ArneDePeuter"
+    },
+    {
+      "label": "leetcode.com/ArneDP",
+      "url": "https://leetcode.com/ArneDP"
+    },
+    {
+      "label": "arne.depeuter.org",
+      "url": "https://arne.depeuter.org"
+    }
+  ],
+  "summary": "Master's student in Computer Science (Data Science and AI) at the University of Antwerp, researching LLM-driven software engineering, with two years of part-time experience building Python back ends, data pipelines and an LLM assistant. Looking for a part-time role in AI or software engineering that grows into a full-time position after graduation.",
+  "experience": [
+    {
+      "title": "Software Engineer (part-time)",
+      "organization": "In2Facts",
+      "start": "2023-06",
+      "end": "2025-06",
+      "bullets": [
+        "Built an AI assistant that helps school leaders divide teaching hours: an MCP server connects the LLM to document extraction (Azure Document Intelligence), a constraint solver and a vector database of regulations, on FastAPI services with PostgreSQL and a React front end.",
+        "Created Configsource, a library that turns dlt data pipelines into configuration, so new data sources for the data team need little or no code; kept test coverage at 100%.",
+        "Proposed and prototyped a feature for the open-source dlt library (request headers that depend on parameters); the maintainers shipped a reworked design in dlt 1.9.0.",
+        "Built a Dockerised service that shifts EV charging to cheaper moments based on real-time electricity prices, and co-built the provider side of the OCPI charging standard as a FastAPI service with a SQL database."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "MSc Computer Science: Data Science and AI",
+      "organization": "University of Antwerp",
+      "start": "2025-09",
+      "end": "2028-01",
+      "expected": true,
+      "bullets": [
+        "Research project and thesis: LLM-driven software engineering (coding agents).",
+        "Courses include computer vision, data mining, the Internet of Things and model-driven engineering."
+      ]
+    },
+    {
+      "title": "BSc Computer Science",
+      "organization": "University of Antwerp",
+      "start": "2022-09",
+      "end": "2026-06",
+      "bullets": [
+        "Graduated with distinction, while working part-time."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Bachelor's thesis: RBFA football platform",
+      "year": "2025",
+      "tech": "Python, Flask, PostgreSQL, Docker, LlamaIndex, Ollama",
+      "text": "In a team of about 40 students, stabilised an LLM chatbot built as LlamaIndex workflows on small local models (Llama 3.2, CPU only), built the video service API and a shared database library, and cut statistics queries from 5–10 seconds to milliseconds."
+    },
+    {
+      "title": "Dashcam crash detection",
+      "year": "2026",
+      "tech": "Python, TensorFlow Lite, MQTT, Google Coral",
+      "text": "Detects crashes on the device itself: a fine-tuned, 8-bit quantised MobileNetV2 (11 ms per frame on the Edge TPU) feeds an LSTM over 10 frames, catching 81% of crashes at 7% false alarms. Built the model and all device software."
+    },
+    {
+      "title": "C compiler",
+      "year": "2024",
+      "tech": "Python, ANTLR, LLVM, MIPS",
+      "text": "A compiler for a large part of C, written from scratch in a team of three: parser, semantic checks, optimisations, and back ends for LLVM IR and MIPS assembly, tested with over 200 files in CI."
+    },
+    {
+      "title": "Deppy",
+      "year": "2025",
+      "tech": "Python, asyncio, pytest",
+      "text": "An open-source library for data pipelines shaped as any graph of dependencies, with async and threaded concurrency; published on PyPI with 18 releases and full test coverage."
+    }
+  ],
+  "skills": [
+    {
+      "group": "AI and ML",
+      "items": [
+        "PyTorch",
+        "TensorFlow Lite",
+        "scikit-learn",
+        "LlamaIndex",
+        "LangChain",
+        "LangGraph",
+        "MCP",
+        "Ollama",
+        "pandas",
+        "NumPy"
+      ]
+    },
+    {
+      "group": "Programming",
+      "items": [
+        "Python",
+        "C++",
+        "C",
+        "SQL",
+        "TypeScript"
+      ]
+    },
+    {
+      "group": "Back end and data",
+      "items": [
+        "FastAPI",
+        "Flask",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "dlt",
+        "REST APIs",
+        "WebSockets",
+        "React"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "Docker",
+        "Git",
+        "GitHub Actions",
+        "GitLab CI",
+        "Azure",
+        "Nginx",
+        "Linux"
+      ]
+    },
+    {
+      "group": "Languages",
+      "items": [
+        "Dutch (native)",
+        "English (fluent, C2)",
+        "French and German (basic, understanding)"
+      ]
+    }
+  ],
+  "activities": [
+    "Cyber Security Challenge Belgium 2026 (qualifiers): 109th of 632 players (top 18%) and 6th of 22 from the University of Antwerp, in my first capture the flag, playing one of the two days."
+  ]
+}
