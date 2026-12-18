@@ -1,24 +1,48 @@
 ---
 title: "Deppy"
-description: "A dependency executor for Python that empowers developers to design, build, and execute DAGs"
+description: "My first clean Python library: describe a pipeline as a graph of dependencies, and Deppy runs whatever can run at the same time in parallel."
 date: "2025-06-14"
-tags: ["Python", "Library", "DAG"]
-repo: https://github.com/ArneDePeuter/deppy
-thumbnail: https://upload.wikimedia.org/wikipedia/commons/4/4d/Ball_python_lucy.JPG
+type: personal
+tags: ["Python", "asyncio", "dlt", "pytest"]
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/deppy
+  - label: Package on PyPI
+    url: https://pypi.org/project/dep-python/
+thumbnail: /images/posts/deppy.webp
 ---
 
-## Overview
+Deppy is a personal project, published on PyPI as `dep-python`. It came out of my work on data pipelines with [dlt](https://dlthub.com), a Python library for loading data. In dlt, each step takes its data from one previous step, so a pipeline grows like a tree. Real pipelines often don't fit that shape: a step may need results from several earlier steps, sometimes from much further back. I thought this could be modelled better, so I built my own.
 
-Deppy is a lightweight Python library for building and executing dataflow pipelines using Directed Acyclic Graphs (DAGs). It allows developers to define dependencies between tasks and execute them efficiently.
-This library is published on pypi for public use.
+## How it works
 
-## Motivation
+In Deppy, a pipeline is a graph. Each step is a plain Python function, and each edge says which result goes into which argument. A step can depend on any number of earlier steps, and an edge can be marked as a loop, which runs the next step once for every item in a list:
 
-While Python offers powerful tools like async and multithreading. Deppy was created to provide a simple abstraction for constructing and executing data pipelines, making concurrent execution more accessible without requiring deep knowledge of async programming or multithreading.
+```python
+from deppy import Deppy
 
-## Key Features
+def get_list():
+    return ["world!", "everyone!", "deppy!"]
 
-- DAG-based pipeline definition
-- Automatic dependency resolution between tasks
-- Efficient execution using async primitives
-- Parallel execution where possible
+def say_hello(to):
+    return f"Hello {to}"
+
+deppy = Deppy()
+get_list_node = deppy.add_node(func=get_list)
+say_hello_node = deppy.add_node(func=say_hello)
+deppy.add_edge(get_list_node, say_hello_node, input_name="to", loop=True)
+
+result = deppy.execute()
+print(result.query(say_hello_node))  # ['Hello world!', 'Hello everyone!', 'Hello deppy!']
+```
+
+Deppy works out the order from the graph, and runs every step that doesn't depend on another at the same time. Functions can be normal or async, and slow normal functions can be moved to a thread with one flag, so you get concurrency without writing any async code yourself. The graph can also be drawn, which helps when debugging a pipeline.
+
+On top of that, Deppy has:
+
+- **Blueprints**, a way to define a pipeline as a class, with its settings, secrets and objects such as API clients declared up front.
+- **A dlt helper** that turns a blueprint into a dlt source, so a Deppy pipeline can be used inside any dlt project.
+
+## Building a library properly
+
+Deppy was never really used in production, but it was my first clean library, and I treated it like one: full test coverage, documentation with examples, optional extras for the helpers that need other packages, and 18 releases on PyPI.

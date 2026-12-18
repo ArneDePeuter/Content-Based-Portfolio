@@ -1,22 +1,34 @@
 ---
 title: "What Is Out There"
-description: "Where a title streams, in which country, with which audio, subtitles and episodes"
+description: "Where can I watch this, in my language, with every episode? A web app and command-line tool that asks all your streaming services in many countries at once."
 date: "2026-12-18"
-tags: ["Python", "FastAPI", "Docker", "4Fun"]
-thumbnail: /images/what-is-out-there-thumb.jpg
-repo: https://github.com/ArneDePeuter/what-is-out-there
+type: personal
+tags: ["Python", "asyncio", "httpx", "FastAPI", "Rich", "Docker"]
+thumbnail: /images/posts/what_is_out_there.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/what-is-out-there
 ---
 
-## Overview
+With a VPN, "is it on Netflix here?" is the wrong question. The question I actually had was: where can I watch this anime with Japanese audio and English subtitles, with all 23 seasons, in any of the countries I can connect to? No site answers that, so I built a tool that does.
 
-With a VPN, "is it on Netflix here?" is the wrong question. I wanted to know where a title streams with the audio and subtitles I want, and with every episode, across all the countries I can connect to.
+![The web app: a question with blanks for the title and languages, then a table of countries where One Piece streams](/images/what-is-out-there-web.jpg)
 
-`wiot` checks every country and streaming service at once and marks the best place to watch with a ★.
+## One question, asked everywhere
 
-![The web app](/images/what-is-out-there-web.jpg)
+You fill in the blanks of a single sentence: the title, the audio and the subtitles you want. The tool then looks up every country on your list and every streaming service you use, in one go, and returns a table with a ★ next to the best place to watch.
 
-- **Data:** TMDB for where a title streams, the Streaming Availability API for audio, subtitles and seasons.
-- **Web app:** FastAPI and a single page in one Docker container, made for phones too.
-- **Command line:** Rich tables, JSON output and config files.
+It also tells you why the other options fail. Instead of a silent no, you see "no English subtitles" or "only 4 of 23 seasons", so you know whether a country is close or useless.
 
-![The command line](/images/what-is-out-there-cli.png)
+## How it works
+
+- **Two data sources.** TMDB says where a title streams in each country. The Streaming Availability API adds what TMDB doesn't know: the audio and subtitle languages, and which seasons are actually there. Only titles included in a subscription count, not rentals.
+- **Everything in parallel.** The searches and lookups run concurrently with asyncio and httpx, so asking dozens of countries doesn't mean waiting for them one by one.
+- **Careful with the quota.** The free plan of the Streaming Availability API allows 1,000 requests a month. One lookup costs one request per title, and every answer is cached for 24 hours, so repeating a search is free. The tool shows how many requests are left and when they reset.
+- **Ranking you can choose.** The best option is ranked level by level: first on episodes, then subtitles, audio, preferred countries and services. You can change the order, or put several criteria on the same level with weights.
+
+## Web app and command line
+
+The web app is a FastAPI back end with a single page, packaged in one Docker container, and it works on a phone too. The command-line tool shows the same results as a Rich table, can output JSON, and reads country lists and preferences from config files.
+
+![The same lookup in the terminal: a table of countries with Japanese audio, English subtitles and all 23 seasons](/images/what-is-out-there-cli.png)

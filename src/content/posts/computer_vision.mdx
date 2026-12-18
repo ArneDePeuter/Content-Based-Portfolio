@@ -1,24 +1,39 @@
 ---
 title: "Fashion Computer Vision"
-description: "A computer vision system for a fashion platform that can: classify clothing items, retrieve visually similar items, run efficiently on limited hardware"
+description: "A small computer vision system for a fashion platform: it recognises clothing, finds visually similar items, and is compressed to run on limited hardware."
 date: "2026-06-30"
-tags: ["UAntwerpen", "AI", "CNN"]
-thumbnail: https://www.flatworldsolutions.com/featured-images/applications-of-convolutional-neural-networks.webp
-repo: https://github.com/ArneDePeuter/UA-2026-Fashion-Computer-Vision/tree/main
+type: university
+tags: ["Python", "PyTorch", "Jupyter", "scikit-learn"]
+thumbnail: /images/posts/computer_vision.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/UA-2026-Fashion-Computer-Vision
 ---
 
-## Overview
-
-Built for the **Artificial Neural Networks** course at UAntwerp, applying the theory and best practices from the course to a small computer vision system for a fashion platform: classify clothing, find visually similar items, and keep it light enough to run on limited hardware.
+A solo project for the Artificial Neural Networks course at the University of Antwerp. The brief: build a small computer vision system for a fashion platform that can classify clothing, find visually similar items, and stay light enough to run on limited hardware. I worked with Fashion-MNIST, a dataset of small greyscale images of ten kinds of clothing, from T-shirts and dresses to sneakers and bags, and applied the course's best practices at every step.
 
 ## Part A: Picking a backbone
 
-Compared a standard CNN against a depthwise separable CNN. The separable version won outright: more accurate, and about 3x fewer parameters and FLOPs.
+I compared a standard convolutional network with a depthwise separable one, which splits each convolution into two cheaper steps. To keep the comparison fair, both went through the same process: a baseline run, which overfitted quickly, then data augmentation (flips, small shifts and rotations) to fix that, then a sweep over 20 combinations of optimiser, learning rate and weight decay, and finally a retrained model with the best settings.
+
+| Model | Accuracy | Parameters | FLOPs |
+|---|---|---|---|
+| Standard CNN | 85.8% | 94k | 7.5M |
+| Depthwise separable CNN | **90.4%** | **31k** | **2.1M** |
+
+The depthwise separable network wasn't a trade-off: it was more accurate *and* about three times smaller and cheaper.
 
 ## Part B: Learning similarity
 
-Repurposed that backbone and trained it with triplet loss to produce embeddings for retrieval instead of just classification. Result: a correct match lands in the top-1 result ~84% of the time, and in the top-5 ~93% of the time.
+To find similar items, the model needs to place similar images close together rather than just name a class. I kept the backbone, replaced the classification layer with an embedding layer, and trained the whole model with triplet loss, which pulls an image towards one of the same kind and pushes it away from a different one. A sweep over the loss margin picked the best setting.
+
+The result: for 84% of the images, the single most similar item the model finds is the same kind of clothing, and for 94% there's a match among the top five. The mistakes it makes are the ones a person would make too, such as shirts versus T-shirts, or coats versus pullovers. A t-SNE plot of the embeddings shows each kind of clothing as its own cluster, with overlaps only between those similar pairs.
 
 ## Part C: Shrinking it further
 
-Tried pruning and knowledge distillation on the retrieval model. Pruning preserved accuracy but gave no real speedup without sparse-aware hardware. Distillation traded some top-1 accuracy for a genuine ~3x smaller, ~3x cheaper model that still finds a correct match in its top-5 ~90% of the time.
+Finally, I tried two ways to make the retrieval model smaller:
+
+- **Pruning** set the 50% smallest weights to zero, and retrieval quality barely changed. But the zeros are still stored and computed, so on normal hardware the model isn't actually faster. The sparsity is real; the speedup is not.
+- **Knowledge distillation** trained a much smaller student network to copy the embeddings of the original. The student is 2.8 times smaller and needs 3.2 times fewer computations, on any hardware. Its top-1 accuracy drops, but it still finds a correct match in the top five 90% of the time.
+
+For a platform that shows users a row of similar items, the distilled student is the model I'd deploy.

@@ -1,21 +1,35 @@
 ---
-title: "Internship at In2Facts"
-description: "A summary of my internship at In2Facts."
-date: "2026-04-08"
-work: true
-tags: ["Internship", "In2Facts", "DLT"]
-thumbnail: https://www.cordacampus.com/wp-content/uploads/2023/05/image001.png
+title: "Software engineering at In2Facts"
+description: "Two years of part-time work: EV charging for the energy sector, data pipelines for the data team, and an AI assistant for school planning."
+date: "2025-06-30"
+type: work
+tags: ["Python", "FastAPI", "dlt", "MCP", "Docker", "PostgreSQL", "Azure", "LangChain"]
+thumbnail: /images/posts/in2facts.png
+thumbnailFit: contain
 ---
 
-During my internship at In2Facts, I worked on a variety of projects spanning data engineering and backend development.
+From 2023 to 2025 I worked part-time at In2Facts alongside my studies. Sometimes that meant two weeks in a row, sometimes one or two days a week. I mostly worked on my own, with Eric Pieters as my mentor and project manager, and the company's data analysts as my closest colleagues and often my users.
 
-At the start of my internship, I contributed to a client project in the energy sector. I was responsible for designing an API and database system to support EMSP and CPO use cases. This involved data modeling, validation, and API design, giving me a strong foundation in building structured and reliable backend systems.
-In addition, I worked on a project related to imbalance steering in the energy domain. The goal was to dynamically control EV charging behavior based on real-time price signals, enabling more efficient energy usage.
+## Energy: EV charging (2023)
 
-I also worked on internal data projects, supporting data analysts who required efficient access to data. For this, I developed multiple ETL pipelines and created reusable utility libraries that are still in use within the company today. During this work, I gained hands-on experience with DLT Hub and contributed improvements to its repository. This part of the internship involved a lot of experimentation and significantly deepened my understanding of ETL processes and data workflows.
+- **Imbalance steering.** My first project: a service that adjusts how electric vehicles charge based on real-time electricity prices, so charging shifts to the moments when power is cheaper. It combines public electricity market prices with data from the charging platforms and runs in Docker. I wrote nearly all of it.
+- **OCPI API.** OCPI is the open standard that charging point operators and mobility providers use to exchange data about chargers, sessions and tariffs. Together with Eric and a colleague, I built the provider side of it as a FastAPI service with a SQL database and migrations.
 
-Finally, as part of an internship project in collaboration with the University of Antwerp, I implemented a chatbot using the MCP protocol. The system was designed to assist with scheduling and teacher allocation in a school environment.
+## Data engineering (2024)
 
-Overall, this internship provided exposure to real-world engineering challenges and allowed me to develop practical skills in API design, data engineering, and system integration.
+The data analysts needed data from several business platforms, such as accounting and reporting tools. I started by writing these pipelines in plain Python with dlt. Along the way I noticed how much of that code would be repeated for every new source, so I pulled the reusable parts into a library: **Configsource**. With it, you describe a pipeline in configuration rather than code, by chaining steps such as querying a database, calling an API for every result and processing the response, with incremental loading. Developers write a toolbox of reusable functions once, and the configuration combines them, so new pipelines need little or no code. The pipelines were then built on it. I kept its test coverage at 100%.
 
-**Special thanks to Eric Pieters for the opportunity and guidance throughout this experience.**
+Along the way I ran into a limitation in dlt itself: request headers could not depend on parameters. I [proposed the feature](https://github.com/dlt-hub/dlt/issues/2071) and wrote a first implementation. After discussing it with the maintainers, they chose a different design, which shipped in dlt 1.9.0.
+
+## AI assistant for school planning (2025)
+
+My bachelor's individual project, done at In2Facts. Primary schools in Flanders receive their teaching hours through official letters from the government, and the school leader then has to divide those hours among the teachers, within the rules. I built a system where they can do that by chatting with an AI assistant:
+
+- **Reading the letters.** Azure Document Intelligence recognises which kind of letter a PDF is and extracts the allocated hours, tested against real letters.
+- **Planning.** A constraint solver divides the hours over the teachers, taking into account their working hours, qualifications, priority and absences.
+- **Regulations.** The education regulations are crawled into a vector database, so the assistant can look up the rules.
+- **Connecting it.** An MCP server gives the assistant access to the planning data, the solver and the regulations. Behind it run several FastAPI services with PostgreSQL, and a React front end.
+
+It worked well in the demo, which I was proud of.
+
+**Thanks to Eric Pieters for the opportunity and guidance throughout.**

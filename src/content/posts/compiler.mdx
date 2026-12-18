@@ -1,26 +1,35 @@
 ---
-title: "C-Compiler"
-description: "A subset implementation of the C-compiler"
+title: "C compiler"
+description: "A compiler for a large part of C, written from scratch in Python: it checks the code, optimises it, and generates both LLVM IR and MIPS assembly."
 date: "2024-06-02"
-tags: ["UAntwerpen", "Python", "LLVM"]
-thumbnail: https://llvm.org/img/DragonFull.png
-repo: https://github.com/ArneDePeuter/UA-2024-Compiler
+type: university
+tags: ["Python", "ANTLR", "LLVM", "llvmlite", "MIPS", "pytest", "GitHub Actions"]
+thumbnail: /images/posts/compiler.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/UA-2024-Compiler
 ---
 
-## Overview
+A project for the Compilers course at the University of Antwerp, in a team of three. Over one semester we built a compiler for a large part of C, from scratch in Python. It turns C source code into two targets: LLVM IR, which LLVM can compile for any machine, and MIPS assembly, which runs on a simulated processor. I'm proud of it as a whole: by the end, it compiled real programs with pointers, arrays, structs and recursive functions.
 
-This project is a compiler for a subset of the C programming language, developed in Python as part of the University of Antwerp coursework. 
-It uses ANTLR for parsing and includes the full compilation pipeline: parsing source code into an AST, semantic analysis with symbol table generation, optimization passes such as constant folding and constant propagation, and code generation to both LLVM IR and MIPS.
+## How it works
 
-## Features
+The compiler is split into steps, each working on the same syntax tree, so both targets share everything before code generation:
 
-- Parsing a subset of C using ANTLR
-- Abstract Syntax Tree generation and visualization
-- Symbol table generation and scoped semantic analysis
-- Constant folding and constant propagation optimizations
-- Type checking and semantic error detection
-- Support for variables, pointers, casts, and implicit conversions
-- Control flow support including `if`, `else`, `while`, `for`, `switch`, `break`, and `continue`
-- Support for functions, local/global scope, and enums
-- Code generation to LLVM IR
-- Code generation to MIPS
+1. **Preprocessing.** `#define` and `#include` are handled before parsing.
+2. **Parsing.** An ANTLR grammar, split into modules for tokens, types, expressions and statements, turns the code into a parse tree, which is converted into our own syntax tree.
+3. **Semantic analysis.** A symbol table with nested scopes tracks every variable, function and type. It reports errors such as using an undeclared variable, assigning to a constant or calling a function with the wrong argument types, and warns about conversions that lose information.
+4. **Optimisation.** Constant folding replaces `3 + 4` by `7`, constant propagation replaces variables by their value where it's known, and code after a `return`, `break` or `continue` is removed.
+5. **Code generation.** Visitors walk the tree and emit LLVM IR or MIPS assembly, with the original C code added as comments, so the output is easy to follow.
+
+For LLVM IR we used llvmlite, a Python library for building LLVM code. For MIPS no such library existed, so I designed our own: mipslite. It mirrors the structure of llvmlite, with modules, functions and blocks of instructions, and also keeps track of which registers are in use. That way, both back ends could be written the same way.
+
+The syntax tree and the symbol table can both be drawn as graphs, which helped a lot when debugging.
+
+## What it compiles
+
+Pointers and pointer arithmetic, multi-dimensional arrays, strings, structs that contain other structs, enums, typedefs, `if`, `switch` and all loops, functions with recursion, global and local variables, and `printf` and `scanf` for input and output.
+
+## My part
+
+I mainly worked on the front of the compiler: the grammar, the parser, the syntax tree, the symbol table, the optimisations and the LLVM back end. I also set up mipslite, which my teammates then extended while they took the lead on the MIPS back end. We wrote the tests together, over 200 files of them, run automatically on every push with GitHub Actions.

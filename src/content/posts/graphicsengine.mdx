@@ -1,30 +1,49 @@
 ---
 title: "Software Graphics Engine"
-description: "A CPU-based rendering engine"
+description: "A 3D renderer written from scratch in C++ that runs entirely on the CPU, from projection and depth to lighting and shadows."
 date: "2023-06-01"
-tags: ["UAntwerpen", "C++"]
-thumbnail: https://github.com/ArneDePeuter/UA-2023-GraphicsEngine/raw/main/readmeFiles/spec2.png
-repo: https://github.com/ArneDePeuter/UA-2023-GraphicsEngine
+type: university
+tags: ["C++", "CMake"]
+thumbnail: /images/posts/graphicsengine.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/UA-2023-GraphicsEngine
 ---
 
-## Overview
+A solo project for the Computer Graphics course in my first year at the University of Antwerp. The engine turns a scene description into an image, and does all of it on the CPU, without OpenGL or a graphics card: every line, triangle and pixel is computed by my own code. Scenes are described in small configuration files, and the result is written out as an image.
 
-This project is a software-based graphics engine built for the Computer Graphics course at the University of Antwerp.
+## Math first
 
-Instead of relying on GPU APIs like OpenGL, the engine implements the full rendering pipeline on the CPU. It generates 2D images from 3D scenes, focusing on fundamental graphics concepts such as projections, lighting, and visibility.
+Every feature started with understanding the math behind it, and that took a lot of work. Moving and rotating objects means transformation matrices. Turning a 3D scene into a 2D image means a perspective projection from the camera's point of view. Deciding which surface is in front needs a z-buffer, which keeps the depth of the closest surface for every pixel. Lighting depends on surface normals and on how light reflects off a surface, and shadows mean looking at the scene from each light's point of view and transforming every point back and forth between the two.
 
-## Features
+It was also the most fun project of that year, because it's so visual: as soon as the math was right, you could see it in the image, and when it wasn't, you could see that too.
 
-- 2D and 3D L-systems (including bracketed systems)
-- Wireframe rendering and line drawing
-- Z-buffering (lines and triangles)
-- 3D object generation (Platonic solids, spheres, cylinders, etc.)
-- Fractal generation (e.g., Menger sponge, Buckyball)
-- Lighting model:
-  - Ambient lighting
-  - Diffuse lighting (directional + point lights)
-  - Specular highlights
-- Shadow computation
-- 3D transformations and projections
-- INI-based scene configuration
+## What it renders
 
+- **L-systems**: plants and fractal curves grown from a few rewriting rules, in 2D and 3D, with branching and random variation.
+- **3D objects**: cubes and the other Platonic solids, spheres, cylinders, cones and tori, models loaded from OBJ files, and fractals such as the Menger sponge and a fractal buckyball.
+- **Depth**: wireframes and filled triangles, both drawn with a z-buffer, and clipping against the camera's near and far planes.
+- **Lighting**: ambient light, diffuse light from directional lights and point lights, and specular highlights.
+- **Shadows**: for every light, the engine renders the scene from the light's position into a depth map, and then checks for every pixel whether the light can actually reach it.
+
+<div class="not-prose my-8 grid grid-cols-2 gap-4">
+  <figure>
+    <img src="/images/posts/graphicsengine/lsystem.webp" alt="A branching L-system" class="aspect-square w-full rounded-[4px] border border-rule bg-black object-contain" loading="lazy" />
+    <figcaption class="mt-2 text-[0.85rem] text-muted">A branching L-system</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/posts/graphicsengine/bear.webp" alt="A model loaded from an OBJ file, as a wireframe" class="aspect-square w-full rounded-[4px] border border-rule bg-black object-contain" loading="lazy" />
+    <figcaption class="mt-2 text-[0.85rem] text-muted">A model loaded from an OBJ file, as a wireframe</figcaption>
+  </figure>
+</div>
+
+<div class="not-prose my-8 grid grid-cols-2 gap-4">
+  <figure>
+    <img src="/images/posts/graphicsengine/shadows.webp" alt="Linked tori with lighting and shadows" class="aspect-square w-full rounded-[4px] border border-rule bg-black object-contain" loading="lazy" />
+    <figcaption class="mt-2 text-[0.85rem] text-muted">Linked tori with lighting and shadows</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/posts/graphicsengine/menger.webp" alt="A Menger sponge with diffuse and specular light" class="aspect-square w-full rounded-[4px] border border-rule bg-black object-contain" loading="lazy" />
+    <figcaption class="mt-2 text-[0.85rem] text-muted">A Menger sponge with diffuse and specular light</figcaption>
+  </figure>
+</div>

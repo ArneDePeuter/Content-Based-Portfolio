@@ -1,15 +1,36 @@
 ---
 title: "Portfolio"
-description: "A content based portfolio"
-date: "2026-4-08"
-tags: [ "Frontend", "Astro"]
-thumbnail: https://refine-web.imgix.net/blog-yearly/2023/2023-06-12-astro-js/social-2.png?fm=webp&auto=format&w=1788
-repo: https://github.com/ArneDePeuter/Portfolio.git
+description: "This website. Every project, job and course on it comes from content files, and the same files produce the share images and a plain-text version for AI assistants."
+date: "2026-04-08"
+type: personal
+tags: ["Astro", "MDX", "TypeScript", "Tailwind CSS", "Puppeteer", "sharp", "Vercel"]
+thumbnail: /images/posts/portfolio.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/Content-Based-Portfolio
 ---
 
-## Overview
+This is the code behind the website you're reading. I wanted a portfolio that stays up to date without effort, so nothing about me is written into the pages themselves. Everything comes from content files, and the site is built from those.
 
-A content based portfolio for all my projects. 
+## Content, not code
 
-It is the code of the website you are currently using! :)
+There are four kinds of content:
 
+- **Projects** are MDX files: Markdown with a short header for the title, date, type, technologies and links.
+- **The timeline** of education and work is one small JSON file per entry.
+- **Personal info**, such as my bio, contact links and tech stack, lives in a single JSON file.
+- **My CV** has a JSON file of its own, because it has to fit on one page.
+
+Adding a project means adding one file. The content is checked against a schema when the site is built, so a missing date or a malformed link fails the build instead of ending up on the site.
+
+## One source, several outputs
+
+Because all content lives in one place, the same files are reused for more than the website:
+
+- **A CV as PDF**, built from its own file plus my name and contact details, and rendered with Puppeteer.
+- **Share images** for the home page and every project, generated with sharp, so a link shared on LinkedIn or in a chat shows the right title and picture.
+- **An llms.txt file**: a plain-text summary of the whole site, so an AI assistant can be pointed at one URL and get everything.
+
+## Design
+
+The site has a light and a dark theme that follow the system setting, and a layout that uses the full width of the screen. It's built with Astro, which turns everything into static pages with very little JavaScript, styled with Tailwind CSS, and hosted on Vercel.

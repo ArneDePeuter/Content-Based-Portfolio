@@ -1,19 +1,15 @@
 ---
 title: "Data Mining"
-description: "4 Projects regarding Data Mining"
+description: "Four projects on real data: what grocery shoppers buy together, which movies to recommend, what forum posts are about, and who earns more."
 date: "2026-06-30"
-tags: ["UAntwerpen", "AI", "Data Science"]
-thumbnail: https://about.netflix.com/images/meta/netflix-symbol-black.png
-repo: https://github.com/ArneDePeuter/UA-2026-DataMining
+type: university
+tags: ["Python", "pandas", "scikit-learn", "DuckDB", "mlxtend", "Surprise", "gensim", "NLTK", "LangChain", "SHAP"]
+thumbnail: /images/posts/data_mining.webp
 ---
 
-# UA 2026 - Data Mining
+Four individual assignments for the Data Mining course at the University of Antwerp, each on a different part of the field and each on a real dataset. Every assignment below links to its code and report.
 
-A portfolio of four hands-on assignments completed for the Data Mining course at the University of Antwerp, each tackling a distinct pillar of the field: pattern discovery, recommendation, unsupervised structure detection, and supervised classification. Together they span the full data mining pipeline from raw transactional and textual data through model building, evaluation, and interpretation, with each project isolated in its own submodule for clarity and reproducibility.
-
-## Projects
-- **Frequent Pattern Mining**: Association rule mining (Apriori) on an online grocery retailer's transactional data to uncover product-category and purchase-timing insights.
-- **Recommender Systems**: Collaborative filtering and hybrid recommendation models built and evaluated on a movie ratings dataset.
-- **Clustering and Anomaly Detection**: Recovering topic groups from 2164 unlabeled text documents via clustering, and flagging 50 anomalous documents from an unsafe website.
-- **Classification**: Decision Tree and Random Forest classifiers on census income data, with feature selection comparisons and SHAP-based explainability.
-
+- **[Frequent pattern mining](https://github.com/ArneDePeuter/UA-2026-Frequent-Pattern-Mining).** Association rules on the order history of an online grocery store with 206,209 customers. Sampling individual orders would have broken up each customer's buying habits, so I sampled whole customers instead: 2,999 loyal ones with at least 15 orders, about 100,000 orders in total, queried from DuckDB. Mining these with Apriori surfaced rules such as organic raspberries → organic strawberries (lift 2.84), and patterns over the day: morning shoppers head for fresh fruit and yoghurt, afternoon shoppers for vegetables.
+- **[Recommender systems](https://github.com/ArneDePeuter/UA-2026-Recommender-Systems).** Six collaborative filtering models on a movie ratings dataset, from a simple baseline and k-nearest neighbours to SVD, SVD++ and NMF, each tuned with cross-validated grid search. They were nearly identical at predicting ratings, but NMF clearly won on precision and recall in the top 10, which is what matters when you recommend ten movies. New users without any ratings get a fallback: popular movies, with recent ratings counting more.
+- **[Clustering and anomaly detection](https://github.com/ArneDePeuter/UA-2026-Clustering-Anomaly-Detection).** 2,164 unlabelled forum posts whose topics had to be recovered. TF-IDF alone barely formed clusters, because it treats words like "car" and "automobile" as unrelated, so I combined Word2Vec embeddings with TF-IDF weighting. K-means then split them into six clusters, such as ice hockey, graphics help and second-hand listings, labelled automatically by a small LangChain workflow with an LLM. To find the 50 posts that came from an unsafe website, I combined two signals: how far a post's meaning is from the rest, and an Isolation Forest on writing style, such as character entropy, repetition and contact details.
+- **[Classification](https://github.com/ArneDePeuter/UA-2026-Classification).** Predicting high or low income from census data with decision trees and random forests. Tuning brought the gap between training and validation accuracy down from 0.25 to 0.03, and the final random forest uses half of the 32 features without losing anything (78.3% accuracy, AUC 0.855). Explaining it with SHAP showed a problem: the model leaned heavily on being a husband, which effectively counts gender twice. It predicted a 31-point income gap between men and women where the data only had 21, and the report proposes three ways to fix that.

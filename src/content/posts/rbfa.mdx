@@ -1,17 +1,26 @@
 ---
-title: "Bachelors thesis: RBFA chatbot"
-description: "A multipurpose chatbot for the royal belgian football association"
+title: "Bachelor's thesis: RBFA platform"
+description: "A football analysis platform for the Royal Belgian Football Association, built by about 40 students. I worked on the foundation the whole team built on."
 date: "2025-06-01"
-tags: ["UAntwerpen", "Python", "RBFA"]
-thumbnail: https://i.vimeocdn.com/video/1661263705-04ce014077fd3f4424e07f1c5fa7bbcbf863676e9d964a068888c879a2a47998-d?f=webp
+type: university
+tags: ["Python", "Flask", "PostgreSQL", "SQLAlchemy", "Docker", "GitLab CI", "LlamaIndex", "Ollama"]
+thumbnail: /images/posts/rbfa.webp
 ---
 
-For my bachelor’s thesis at University of Antwerp, I worked on a large-scale group project with around 40 computer science students. It was the first time we tackled something of this size, which made coordination and structure a significant part of the challenge.
+My bachelor's thesis at the University of Antwerp: a platform for the Royal Belgian Football Association, built from February to May 2025 by about 40 computer science students. The work was split over groups, each owning a part of the system: video analysis, player and match statistics, user management, and a chatbot as the central way to ask questions about all of it. Because of an NDA I can't share the code, but I can describe my part.
 
-Within the team, I naturally took on a leadership role, while not the main lead, I was one of the more experienced members helping guide decisions and progress.
+## What I built
 
-The project itself was developed in collaboration with the Royal Belgian Football Association. The platform combined multiple components, including user management, video analysis, and a player database. At its core was a chatbot designed as a central access point, allowing users to query different parts of the system through a unified interface.
+- **The video service.** I set up its API structure and database migrations at the start, so others could build the actual features on top of it.
+- **A shared database library.** One package with the database models that every service uses, so a change to the data model reaches all services at once. I kept it backwards compatible, so no other group's service broke when it changed.
+- **The pipeline and Docker setup.** I reworked the Dockerfiles and set up the GitLab pipeline that automatically checks every service and the front end, plus a script to run the same checks locally before pushing. Everyone's work went through it.
+- **Faster statistics.** The statistics page computed each player's numbers with separate queries, which took 5 to 10 seconds. I moved them into subqueries within a single SQL query, with the sorting done in the database, which brought it down to milliseconds.
+- **Cleaning up.** Near the end, I migrated identifiers from strings to integers across the back end.
 
-Due to NDA restrictions, I cannot share the repository or go into full technical detail. However, the system was built as a production-grade microservices architecture backed by a PostgreSQL database. The backend integrated data mining pipelines, computer vision models based on YOLO, and RAG workflow orchestration using LlamaIndex.
+## Making the chatbot stable
 
-Overall, the project was a strong introduction to working on complex, distributed systems in a large team setting, with an emphasis on real-world constraints and collaboration.
+My group's focus was getting the chatbot to work reliably, which was hard: it had to run on small local models such as Llama 3.2, on CPU, without a GPU. One model handling everything was not reliable enough, so I set up the chatbot as a set of LlamaIndex workflows: a main workflow that works out what the user is asking and routes it to a specialised workflow for database queries, graphs or summaries. I wired this into the chatbot API, replacing the earlier implementation, and teammates then built and tuned the individual steps on top of it, each of which could be tested on its own. I also added authentication to the chatbot service, the summarising workflow, and an option to connect the chatbot through MCP.
+
+## Helping the team
+
+Besides writing code, I spent a lot of time helping teammates. I explained the Docker and pipeline setup, debugged their services with them, and explained concepts they hadn't worked with yet: how tool calling works for LLMs, how LlamaIndex fits together, and the intuition behind vector databases.

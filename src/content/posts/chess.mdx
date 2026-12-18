@@ -1,23 +1,33 @@
 ---
 title: "Chess engine"
-description: "Chess enigne with minimax using bitboards"
+description: "A chess engine in C++ that stores the board as 64-bit numbers, generates every legal move, and searches ahead for the best one."
 date: "2023-04-29"
-tags: ["UAntwerpen", "C++", "bitboards", "minimax"]
-thumbnail: https://upload.wikimedia.org/wikipedia/commons/6/6f/ChessSet.jpg
-repo: https://github.com/ArneDePeuter/ChessEngine
+type: university
+tags: ["C++", "CMake"]
+thumbnail: /images/posts/chess.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/ChessEngine
 ---
 
-## Overview
+A chess engine I wrote in C++ in my first year at the University of Antwerp. It started as a project for the Introduction to Programming course; the semester after, I rebuilt it from scratch with a cleaner design.
 
-A chess engine written in C++ that uses bitboards for efficient board representation and move generation. The engine implements the minimax algorithm with alpha-beta pruning to evaluate positions and select optimal moves, enabling adversarial AI gameplay.
+## Starting over, again and again
 
-This project is a reiteration of a project from the Introduction to Programming course at the University of Antwerp. In the following semester, I reimplemented the engine with a cleaner architecture and improved code organization.
+Most of this project was re-engineering. I kept discovering that the way I stored the board was holding the engine back, and started over: first a 2D array, then a vector, then a flat array, and finally bitboards. Bitboards were a completely new way of thinking for me, and I spent many hours getting my head around them. Learning how minimax search works took a long time too. By the end I was really proud of it, and my professor called it a really nice project for a first-year student.
 
-## Features
+## Bitboards
 
-- Bitboard-based board representation for performance
-- Legal move generation (including castling, en passant, promotion)
-- Minimax search with alpha-beta pruning
-- Basic evaluation function (material + positional heuristics)
-- Move ordering to improve pruning efficiency
-- Command-line interface to play against the engine
+The engine stores the board as bitboards: one 64-bit number per piece type and colour, where each bit is one square. Moves are then computed with bit operations instead of loops over the board. For example, all squares a rook can reach are found by sliding a bit in each direction until it hits another piece.
+
+The hardest part of chess move generation is legality: a move must never leave your own king in check. The engine handles this with pins and checks. To find which of your pieces are pinned, it pretends there's a queen on your king's square and looks along every line it could move, to see where an enemy piece behind one of your own would attack the king if that piece moved. Castling and en passant are supported too, and any position can be loaded from FEN, the standard notation for a chess position.
+
+## Testing with perft
+
+To check that move generation is correct, the engine has a perft command: it counts every position reachable from the start position to a given depth. Those numbers are known for standard chess, so any difference points to a bug. It also prints the count per first move, which narrows the bug down to a single move.
+
+## Searching for a move
+
+The engine picks a move with minimax search and alpha-beta pruning: it looks a number of moves ahead, assumes both sides play their best, and skips lines that can't change the outcome. Positions are scored by the material on the board. Every move can be undone and redone, which the search relies on to step back after trying a move.
+
+You play against it from the command line: enter moves, undo or redo them, ask for the best move at a given depth, or run perft.

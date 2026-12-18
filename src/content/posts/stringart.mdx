@@ -1,39 +1,24 @@
 ---
 title: "String Art"
-description: "String and nail art generator"
-date: "2023-7-23"
-tags: ["Python", "Art", "4Fun"]
-thumbnail: https://github.com/ArneDePeuter/StringArt/blob/main/output/obamaman.jpg?raw=true
-repo: https://github.com/ArneDePeuter/StringArt
+description: "A summer project for fun: turning a photo into string art, a portrait made from one long thread wound around nails on a circle."
+date: "2023-07-23"
+type: personal
+tags: ["Python", "NumPy", "scikit-image", "Pillow"]
+thumbnail: /images/posts/stringart.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/StringArt
 ---
 
-Generate string art from images using a greedy algorithm that simulates wrapping thread between nails on a circular board.
+A small project I did for fun in the summer of 2023, just to be artsy with code. String art is a portrait made from a single long thread, wound back and forth between nails around a circular board. Up close it's just straight lines; from a distance the lines add up to a face.
 
-With the goal to generate such images:
-![img](https://blessgifters.com/cdn/shop/files/CreateYourOwnUniqueDIYStringArtPortrait.webp?v=1730918053)
+## How it works
 
-## Algorithm
+The program places 300 nails on a circle around the photo, turned into greyscale and inverted so the dark parts count most, and starts the thread at a random nail. Then it repeats one step, up to 10,000 times:
 
-1. **Preprocess**
-   - Resize image
-   - Convert to grayscale
+1. From the current nail, look at the straight line to every other nail.
+2. Score each line on how much dark area it covers: how dark it is on average, multiplied by the share of dark pixels along it. That favours lines that run through dark areas for their whole length, not just across one dark spot.
+3. Draw the best line, then erase it from the image, so the next lines go to the parts that aren't covered yet.
+4. Continue from the nail the thread just reached.
 
-2. **Initialize**
-   - Place `nail_amount` nails on a circle
-   - Set per-nail connection limit
-
-3. **Greedy Step**
-   - For all valid nail pairs:
-     - Score line = sum of pixel intensities along line
-   - Pick best line
-   - Subtract intensity along that line
-   - Update nail connection counts
-
-4. **Repeat**
-   - Run for `n` iterations or until constraints are hit
-
-## Constraints
-
-- `max_connections`: max lines per nail  
-- `thread_length`: total available thread  
-- Pixel values are reduced and clamped ≥ 0  
+Each nail can hold at most 20 threads, and the total length of the thread can be limited, as it would be on a real board. Because every step continues from the last nail, the result is one unbroken thread: the list of nails, in order, is exactly what you'd follow to wind it by hand.

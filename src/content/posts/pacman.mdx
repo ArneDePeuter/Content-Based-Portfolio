@@ -1,21 +1,32 @@
 ---
 title: "Pacman"
-description: "Pacman game with working ghosts"
-date: "2024-01-7"
-tags: ["UAntwerpen", "C++", "Game", "A*"]
-thumbnail: https://media.wired.com/photos/59344068a88f414d9a8c9e97/3:2/w_2560%2Cc_limit/pacman10_gameplay-highres.png
-repo: https://github.com/ArneDePeuter/UA-2024-Pacman
+description: "Pac-Man in C++, with ghosts that hunt you down using A* pathfinding, and the game logic in its own library, fully separate from the graphics."
+date: "2024-01-07"
+type: university
+tags: ["C++", "SFML", "CMake"]
+thumbnail: /images/posts/pacman.webp
+links:
+  - label: Code on GitHub
+    url: https://github.com/ArneDePeuter/UA-2024-Pacman
 ---
 
-## Overview
+A solo project for the Advanced Programming course at the University of Antwerp. The goal wasn't just a working game, but a well-designed one: modern C++17, smart pointers instead of manual memory management, and design patterns used where they actually help.
 
-This project is a Pacman game implemented in C++ as part of the Advanced Programming course at the University of Antwerp.
+## Logic and graphics, fully separate
 
-The game features AI-controlled ghosts using the A* pathfinding algorithm. It applies modern C++ practices and emphasizes clean architecture and separation of concerns.
+The project is split in two. The game logic is a standalone library with no idea how it will be drawn: the maze, Pac-Man, the ghosts, the dots, the score and the levels. On top of it, a separate front end built with SFML draws the game and handles input.
 
-Key design aspects include:
-- Use of smart pointers for memory management
-- Application of design patterns such as Observer and Model-View-Controller (MVC)
-- Clear separation between game logic and rendering
+The two are connected with the Observer pattern: when something happens in the game, such as Pac-Man moving or a ghost changing state, the logic sends an event, and the views listening for it update themselves. Factories create the levels and their views, so the logic never has to know about SFML. In principle, the same library could power a completely different front end.
 
-The core game logic is implemented as a reusable Pacman library, while a custom UI system is built on top to handle rendering and interaction.
+## Ghosts with A*
+
+The maze is turned into a graph of path nodes, which the ghosts move along. Each ghost switches between states:
+
+- **Scatter**: wander around along random routes.
+- **Chase**: hunt down a target with A* pathfinding. Blinky, the red ghost, goes straight for Pac-Man's position.
+- **Feared**: after Pac-Man eats a power dot, the ghosts slow down and flee back to where they started, and can be eaten.
+- **Killed**: an eaten ghost finds its way back to the respawn point with A*, and then rejoins the game.
+
+## The rest of the game
+
+The front end is a state machine with a main menu, level select, name input, the game itself, a pause screen, a game over screen and a leaderboard that's saved between sessions. Levels are loaded from JSON files, so a new maze doesn't need new code.
