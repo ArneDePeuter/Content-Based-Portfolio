@@ -8,26 +8,25 @@
   "scripts": {
     "llms": "node scripts/generate-llms.mjs",
     "cv": "node scripts/export-cv.mjs",
+    "og": "node scripts/generate-og.mjs",
     "dev": "astro dev",
-    "build": "npm run llms && astro build",
+    "build": "npm run llms && npm run og && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.2",
-    "@astrojs/react": "^5.0.3",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
     "@tailwindcss/vite": "^4.2.2",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
     "@vercel/analytics": "^2.0.1",
     "astro": "^7.0.6",
-    "framer-motion": "^12.38.0",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
     "tailwindcss": "^4.2.2"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.19",
+    "js-yaml": "^5.6.0",
     "puppeteer": "^24.42.0"
   }
 }
