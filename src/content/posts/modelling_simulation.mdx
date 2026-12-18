@@ -1,0 +1,29 @@
+---
+title: "Modelling & Simulation"
+description: "Modelling heating systems, factories and traffic precisely enough to simulate them, verify them and generate code from them."
+date: "2025-12-12"
+type: university
+tags: ["Python", "Modelica", "C", "Jinja", "PythonPDEVS", "pyCBD", "muMLE"]
+thumbnail: /images/posts/modelling_simulation.webp
+---
+
+Two master's courses at the University of Antwerp revolved around one idea: describe a system precisely enough as a model, and you can simulate it, check it, or generate code from it. Each assignment below links to its code.
+
+## Modelling of software-intensive systems
+
+Each assignment used a different formalism for a different kind of system. I made the first one on my own and the other four together with Patryk Pilichowski.
+
+- **[Heating control in Modelica](https://github.com/ArneDePeuter/UA-2025-MOSIS-Modelica-Heating-Control).** I modelled a hydronic heating system, calibrated its thermal conductance against reference data, and replaced a bang-bang controller with a PID controller. Searching for the best PID parameters took an hour, so I parallelised the search and brought it down to 10 to 20 minutes. A stricter cost function then removed the initial temperature overshoot.
+- **[From block diagrams to C](https://github.com/ArneDePeuter/UA-2025-MOSIS-CBD-Code-Generation).** A code generator that turns Causal Block Diagrams into C through Jinja templates. It builds a dependency graph per time step and uses Tarjan's algorithm to order the blocks and detect algebraic loops. The generated C gives the same results as the Python simulator and runs 49 to 221 times faster, depending on the step size.
+- **[Traffic as Petri nets](https://github.com/ArneDePeuter/UA-2025-MOSIS-Petri-Net-Traffic).** Models of an intersection and a roundabout, with priority and fairness rules so that no direction waits forever, checked with simulation traces and reachability analysis.
+- **[A digital watch as a Statechart](https://github.com/ArneDePeuter/UA-2025-MOSIS-Statechart-Digital-Watch).** Time, chronometer, alarm and edit modes, built up one requirement at a time, with the timing requirements checked in metric temporal logic.
+- **[A factory as a DEVS model](https://github.com/ArneDePeuter/UA-2025-MOSIS-DEVS-Factory-Simulation).** A discrete-event model of a production line: products are generated, routed to batching machines and collected. We used it to answer an investment question: buy extra machines, double their batch size, or double their speed? Doubling the batch size gave the lowest average and maximum flow times (109 and 184 minutes), while extra machines cut the queues the most. Which option is best in the end depends on what each one costs, and that is something the model cannot tell you.
+
+## Model driven engineering
+
+All four assignments build on one domain, a dungeon RPG, and each one adds a layer:
+
+1. **[A modelling language](https://github.com/ArneDePeuter/UA-2025-MDE-RPG-Metamodel).** A metamodel for worlds, levels, tiles, doors, keys and objectives, with constraints such as "doors connect different levels" and "objectives are worth at most 100 points together". Valid and invalid example models show that the conformance checker catches each violation.
+2. **[Behaviour in code](https://github.com/ArneDePeuter/UA-2025-MDE-RPG-Simulator).** A runtime metamodel and a simulator in Python that plays the game: moving, fighting, traps, keys and doors.
+3. **[Behaviour as rules](https://github.com/ArneDePeuter/UA-2025-MDE-RPG-Graph-Transformation).** The same game logic rewritten as prioritised graph transformation rules instead of code.
+4. **[Model transformation](https://github.com/ArneDePeuter/UA-2025-MDE-RPG-to-Petri-Net).** Fourteen rules that translate a game into a Petri net, which then runs on its own Petri net semantics.
