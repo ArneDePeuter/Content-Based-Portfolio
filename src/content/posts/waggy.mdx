@@ -1,0 +1,40 @@
+---
+title: "Waggy"
+description: "A web app for sharing the family car: everyone logs their drives, and the fuel costs are split by the kilometres each person drove."
+date: "2026-12-18"
+type: personal
+tags: ["React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "TanStack Query", "Vercel"]
+thumbnail: /images/posts/waggy.webp
+---
+
+At home we share a car, and that raises the usual question: who pays for the fuel? Waggy answers it. Everyone logs their drives, whoever fills up logs the refuel, and the app works out who owes whom, based on the kilometres each person drove.
+
+It runs at waggy.depeuter.org and my family uses it. Registration is closed for now, so only we can sign in, and the code is private. The screenshots below show a made-up car with made-up people.
+
+<div class="post-phones not-prose" role="group" aria-label="Three phone screens" tabindex="0">
+  <img src="/images/posts/waggy/car.webp" width="780" height="1688" loading="lazy" alt="The car page: 44 925 km on a blue road sign, buttons to start a drive or log a refuel, and a red sign saying you owe Pieter €66.95" />
+  <img src="/images/posts/waggy/start.webp" width="780" height="1688" loading="lazy" alt="Starting a drive: the km on the dashboard, an optional flag such as School run, and who rides along" />
+  <img src="/images/posts/waggy/balance.webp" width="780" height="1688" loading="lazy" alt="The balance page: what you owe, a bar per person showing who owes and who is owed, and the latest payments" />
+</div>
+
+## Logging a drive
+
+You start a drive with the km on the dashboard and stop it with the new number. A drive can have a flag that says what it was for, like a school run or a holiday. If others ride along, you add them as passengers and the cost of that drive is shared.
+
+## Who owes whom
+
+Everyone in the car sees the same balance. Red means you owe money, green means you get money back. When you pay someone back you log it in the app, and it counts once the other person confirms it.
+
+## Stats
+
+The stats page shows the kilometres and the money spent on fuel per month, what everyone's kilometres were for, and who paid at the pump.
+
+![The stats page on a wide screen: km per month, money spent on fuel per month, and bars per person for what they drove and what they paid](/images/posts/waggy/stats.webp)
+
+## The design
+
+The look comes from road signs: blue for the car, red and green for money, yellow for something you need to check. It works on phone and desktop, in light and dark, and can be installed on your home screen.
+
+## Under the hood
+
+The front end is written in React and TypeScript, on top of Supabase and PostgreSQL. The database itself makes sure that you only see the cars you're a member of, and automated tests cover those rules and the cost split.
