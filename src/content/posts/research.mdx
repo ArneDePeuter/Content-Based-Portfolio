@@ -1,0 +1,40 @@
+---
+title: "Research: coding agents and decisions"
+description: "My current research project, and the master's thesis that builds on it: when coding agents work on a project across many sessions, how does each new session know which decisions still hold?"
+date: "2026-11-13"
+type: university
+ongoing: true
+tags: ["LLMs", "Coding agents"]
+thumbnail: /images/posts/research.webp
+---
+
+I'm currently doing my research project at the University of Antwerp, supervised by Prof. Serge Demeyer (promotor) and Jarne Besjes, and my master's thesis will build further on it. Both are about one question, which I came up with myself: it was something I kept thinking about while working with coding agents, and only later did I find out it is an active research field.
+
+## The problem
+
+Coding agents now write a large share of code, and a project is rarely finished in one go. It is built over many sessions, and each session starts with little more than the code and whatever context it is given.
+
+Along the way, a lot gets decided: which library to use, how errors are handled, a convention the developer asked for, a part of the code that must not change. Those decisions also change: a later session can overrule an earlier one. And many of them are not visible in the code alone.
+
+So a new session has to work out which decisions still hold. If it misses one, it quietly undoes something the developer asked for. If it follows one that was overruled, it brings back something that was dropped on purpose.
+
+Agents already have ways to carry context from one session to the next, such as summaries of earlier conversations, instruction files and memory features. How well these keep an agent on the decisions that are still in force is not well understood.
+
+## Two questions
+
+The research project measures what exists today; the thesis then builds on it.
+
+- **Research project (now):** how well do existing context strategies keep coding agents on the decisions in force across sessions?
+- **Master's thesis (next):** can a dedicated decision memory do better than these strategies, and which of its properties make the difference?
+
+## What it teaches me
+
+Doing research on this is quite the experience. Answering one question touches almost every part of the field at once:
+
+- **Coding harnesses:** how agents such as Codex and Claude Code are built around a model, and what they keep between sessions.
+- **Context strategies:** the different ways to hand an agent its past, and what each one loses along the way.
+- **Benchmarking:** how to measure an agent fairly, so that a score means what you think it means.
+- **Building datasets:** turning real projects into test cases that are realistic, but still have a clear right answer.
+- **Doing research:** making every choice on purpose, writing it down, and being honest about what the numbers do and don't show.
+
+The research is ongoing; I'll write more here once there are results to share.
