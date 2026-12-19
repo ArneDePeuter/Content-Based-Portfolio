@@ -701,7 +701,7 @@ Each nail can hold at most 20 threads, and the total length of the thread can be
 ---
 title: "Waggy"
 description: "A web app for sharing the family car: everyone logs their drives, and the fuel costs are split by the kilometres each person drove."
-date: "2026-12-18"
+date: "2026-08-31"
 type: personal
 tags: ["React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "TanStack Query", "Vercel"]
 thumbnail: /images/posts/waggy.webp
