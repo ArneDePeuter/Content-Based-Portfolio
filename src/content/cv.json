@@ -16,7 +16,7 @@
       "url": "https://arne.depeuter.org"
     }
   ],
-  "summary": "Master's student in Computer Science (Data Science and AI) with two years of part-time experience in Python backends, data pipelines and LLM applications. Looking for a part-time AI or software engineering role of 2 to 3 days a week from January 2027, with the aim of going full-time from early 2028.",
+  "summary": "Master's student in Computer Science (Data Science and AI) with two years of part-time experience in Python backends, data pipelines and LLM applications. Looking for a part-time AI or software engineering role of 2 to 3 days a week, with the aim of going full-time from early 2028.",
   "experience": [
     {
       "title": "Software Engineer (part-time)",
@@ -79,7 +79,7 @@
       "url": "https://github.com/ArneDePeuter/UA-2024-Compiler",
       "year": "2024",
       "tech": "Python, ANTLR, LLVM",
-      "text": "A compiler for a large part of C, written from scratch, that generates LLVM and MIPS code. Team of three."
+      "text": "A compiler for a subset of C, including pointers, structs and recursion, written from scratch, that generates LLVM and MIPS code. Team of three."
     }
   ],
   "skills": [
@@ -113,7 +113,10 @@
         "FastAPI",
         "Flask",
         "PostgreSQL",
+        "Supabase",
+        "DuckDB",
         "SQLAlchemy",
+        "Alembic",
         "dlt",
         "REST APIs"
       ]
@@ -125,7 +128,9 @@
         "Git",
         "GitHub Actions",
         "GitLab CI",
+        "pytest",
         "Azure",
+        "Google Cloud",
         "Linux"
       ]
     },
