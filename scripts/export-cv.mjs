@@ -39,7 +39,7 @@ function html(hero, cv, fontData, phone) {
     `<a href="mailto:${esc(hero.email)}">${esc(hero.email)}</a>`,
     esc(cv.citizenship),
   ].join(' | ');
-  const links = cv.links.map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join(' | ');
+  const links = cv.links.map((l) => `${l.prefix ? `${esc(l.prefix)}: ` : ''}<a href="${esc(l.url)}">${esc(l.label)}</a>`).join(' | ');
 
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -54,6 +54,7 @@ function html(hero, cv, fontData, phone) {
   h1 { font-size: 23pt; font-weight: 700; word-spacing: 0.06em; line-height: 1.1; }
   .headline { font-size: 11pt; color: #1f47d1; font-weight: 500; margin-top: 2pt; }
   .contact { margin-top: 4pt; font-size: 9.4pt; color: #3c4350; }
+  .contact a { text-decoration: underline; text-decoration-color: #8a94a6; text-underline-offset: 2pt; }
   section { margin-top: 10pt; }
   h2 { font-size: 11pt; font-weight: 700; color: #1f47d1; border-bottom: 0.8pt solid #c9d0dc; padding-bottom: 1.5pt; margin-bottom: 5pt; }
   .item { margin-bottom: 6pt; }
