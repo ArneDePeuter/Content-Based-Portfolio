@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#000">
+  <!-- An alembic (distillation flask), used as a mask (color comes from CSS). -->
+  <path d="M8 2a4.5 4.5 0 0 0-4.5 4.5V9h1.600v2.300a6 6 0 1 0 5.800 0V9h1.600V7.600l7.300 6.200 1.500-1.700L12.200 4.800A4.500 4.500 0 0 0 8 2z"/>
+  <path d="M20.500 15.500s-2 2.400-2 3.900a2 2 0 0 0 4 0c0-1.500-2-3.900-2-3.900z"/>
+</svg>

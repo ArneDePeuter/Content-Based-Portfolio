@@ -1,5 +1,6 @@
 {
   "tagline": "Computer Science Master's Student",
+  "lookingFor": "Looking for a part-time job in AI or software engineering.",
   "headline": "Whatever I'm working on, I go all in.",
   "headlineAccent": "Right now that's research into LLM-driven software engineering.",
   "firstName": "Arne",
@@ -77,6 +78,36 @@
       "icon": "pytorch"
     },
     {
+      "name": "TensorFlow Lite",
+      "group": "Data science & AI",
+      "icon": "tensorflow"
+    },
+    {
+      "name": "scikit-learn",
+      "group": "Data science & AI",
+      "icon": "scikitlearn"
+    },
+    {
+      "name": "LlamaIndex",
+      "group": "Data science & AI",
+      "icon": "/icons/llamaindex.svg"
+    },
+    {
+      "name": "LangChain",
+      "group": "Data science & AI",
+      "icon": "langchain"
+    },
+    {
+      "name": "LangGraph",
+      "group": "Data science & AI",
+      "icon": "langgraph"
+    },
+    {
+      "name": "MCP",
+      "group": "Data science & AI",
+      "icon": "modelcontextprotocol"
+    },
+    {
       "name": "pandas",
       "group": "Data science & AI",
       "icon": "pandas"
@@ -87,24 +118,14 @@
       "icon": "numpy"
     },
     {
-      "name": "scikit-learn",
-      "group": "Data science & AI",
-      "icon": "scikitlearn"
-    },
-    {
-      "name": "dlt",
-      "group": "Data science & AI",
-      "icon": "dlthub"
-    },
-    {
-      "name": "LangGraph",
-      "group": "Data science & AI",
-      "icon": "langgraph"
-    },
-    {
       "name": "FastAPI",
       "group": "Backend & infrastructure",
       "icon": "fastapi"
+    },
+    {
+      "name": "Flask",
+      "group": "Backend & infrastructure",
+      "icon": "flask"
     },
     {
       "name": "PostgreSQL",
@@ -112,19 +133,69 @@
       "icon": "postgresql"
     },
     {
+      "name": "Supabase",
+      "group": "Backend & infrastructure",
+      "icon": "supabase"
+    },
+    {
+      "name": "DuckDB",
+      "group": "Backend & infrastructure",
+      "icon": "duckdb"
+    },
+    {
+      "name": "SQLAlchemy",
+      "group": "Backend & infrastructure",
+      "icon": "sqlalchemy"
+    },
+    {
+      "name": "Alembic",
+      "group": "Backend & infrastructure",
+      "icon": "/icons/alembic.svg"
+    },
+    {
+      "name": "dlt",
+      "group": "Backend & infrastructure",
+      "icon": "dlthub"
+    },
+    {
       "name": "Docker",
       "group": "Backend & infrastructure",
       "icon": "docker"
     },
     {
-      "name": "Nginx",
+      "name": "Git",
       "group": "Backend & infrastructure",
-      "icon": "nginx"
+      "icon": "git"
     },
     {
-      "name": "React",
+      "name": "GitHub Actions",
       "group": "Backend & infrastructure",
-      "icon": "react"
+      "icon": "githubactions"
+    },
+    {
+      "name": "GitLab CI",
+      "group": "Backend & infrastructure",
+      "icon": "gitlab"
+    },
+    {
+      "name": "pytest",
+      "group": "Backend & infrastructure",
+      "icon": "pytest"
+    },
+    {
+      "name": "Azure",
+      "group": "Backend & infrastructure",
+      "icon": "/icons/azure.svg"
+    },
+    {
+      "name": "Google Cloud",
+      "group": "Backend & infrastructure",
+      "icon": "googlecloud"
+    },
+    {
+      "name": "Linux",
+      "group": "Backend & infrastructure",
+      "icon": "linux"
     }
   ]
 }

@@ -1,7 +1,7 @@
 ---
 import hero from '../content/hero.json';
 
-const { tagline, firstName, lastName, location, headline, headlineAccent, profileImage, email, socialLinks } = hero;
+const { tagline, lookingFor, firstName, lastName, location, headline, headlineAccent, profileImage, email, socialLinks } = hero;
 
 // Words with a hyphen ("LLM-driven") stay on one line
 const intro = `${headline} ${headlineAccent}`.split(/(\S+-\S+)/);
@@ -30,7 +30,7 @@ const intro = `${headline} ${headlineAccent}`.split(/(\S+-\S+)/);
         </p>
       </div>
 
-      <p class="mt-5 text-[0.95rem] text-muted">{tagline} in {location}</p>
+      <p class="mt-5 text-[0.95rem] text-muted">{tagline} in {location}. {lookingFor}</p>
 
       <div class="mt-7 flex flex-wrap gap-3">
         <a
