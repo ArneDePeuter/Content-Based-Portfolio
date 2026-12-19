@@ -11,15 +11,11 @@
       "url": "https://github.com/ArneDePeuter"
     },
     {
-      "label": "leetcode.com/ArneDP",
-      "url": "https://leetcode.com/ArneDP"
-    },
-    {
       "label": "arne.depeuter.org",
       "url": "https://arne.depeuter.org"
     }
   ],
-  "summary": "Master's student in Computer Science (Data Science and AI) at the University of Antwerp, researching LLM-driven software engineering, with two years of part-time experience building Python back ends, data pipelines and an LLM assistant. Looking for a part-time role in AI or software engineering that grows into a full-time position after graduation.",
+  "summary": "Master's student in Computer Science (Data Science and AI) with two years of part-time experience in Python back ends, data pipelines and LLM applications. Looking for a part-time AI or software engineering role of 2 to 3 days a week from January 2027, with the aim of going full-time after graduation.",
   "experience": [
     {
       "title": "Software Engineer (part-time)",
@@ -27,10 +23,10 @@
       "start": "2023-06",
       "end": "2025-06",
       "bullets": [
-        "Built an AI assistant that helps school leaders divide teaching hours: an MCP server connects the LLM to document extraction (Azure Document Intelligence), a constraint solver and a vector database of regulations, on FastAPI services with PostgreSQL and a React front end.",
-        "Created Configsource, a library that turns dlt data pipelines into configuration, so new data sources for the data team need little or no code; kept test coverage at 100%.",
-        "Proposed and prototyped a feature for the open-source dlt library (request headers that depend on parameters); the maintainers shipped a reworked design in dlt 1.9.0.",
-        "Built a Dockerised service that shifts EV charging to cheaper moments based on real-time electricity prices, and co-built the provider side of the OCPI charging standard as a FastAPI service with a SQL database."
+        "Built a prototype AI assistant that helps school leaders divide teaching hours, connecting an LLM through MCP to document extraction, a constraint solver and a vector database.",
+        "Created Configsource, a library that turns dlt data pipelines into configuration, so new data sources need little or no code. Kept test coverage at 100%.",
+        "Proposed and prototyped a feature for the open-source library dlt, later shipped in a reworked form.",
+        "Built a service that shifts electric vehicle charging to the hours when electricity is cheaper."
       ]
     }
   ],
@@ -42,8 +38,7 @@
       "end": "2028-01",
       "expected": true,
       "bullets": [
-        "Research project and thesis: LLM-driven software engineering (coding agents).",
-        "Courses include computer vision, data mining, the Internet of Things and model-driven engineering."
+        "Research project and thesis on LLM-driven software engineering (coding agents)."
       ]
     },
     {
@@ -52,34 +47,38 @@
       "start": "2022-09",
       "end": "2026-06",
       "bullets": [
-        "Graduated with distinction, while working part-time."
+        "Graduated with distinction while working part-time."
       ]
     }
   ],
   "projects": [
     {
       "title": "Bachelor's thesis: RBFA football platform",
+      "url": "https://arne.depeuter.org/posts/rbfa/",
       "year": "2025",
-      "tech": "Python, Flask, PostgreSQL, Docker, LlamaIndex, Ollama",
-      "text": "In a team of about 40 students, stabilised an LLM chatbot built as LlamaIndex workflows on small local models (Llama 3.2, CPU only), built the video service API and a shared database library, and cut statistics queries from 5–10 seconds to milliseconds."
+      "tech": "Python, Flask, PostgreSQL, LlamaIndex, Docker",
+      "text": "In a team of about 40 students, set up the workflows behind an LLM chatbot on small local models, built a shared database library, and cut statistics queries from 5–10 seconds to milliseconds."
     },
     {
       "title": "Dashcam crash detection",
+      "url": "https://github.com/ArneDePeuter/UA-2026-Dashcam",
       "year": "2026",
       "tech": "Python, TensorFlow Lite, MQTT, Google Coral",
-      "text": "Detects crashes on the device itself: a fine-tuned, 8-bit quantised MobileNetV2 (11 ms per frame on the Edge TPU) feeds an LSTM over 10 frames, catching 81% of crashes at 7% false alarms. Built the model and all device software."
-    },
-    {
-      "title": "C compiler",
-      "year": "2024",
-      "tech": "Python, ANTLR, LLVM, MIPS",
-      "text": "A compiler for a large part of C, written from scratch in a team of three: parser, semantic checks, optimisations, and back ends for LLVM IR and MIPS assembly, tested with over 200 files in CI."
+      "text": "In a team of three, built the model and all device software. It detects crashes on the device itself, catching 81% of crashes with false alarms on about 7% of normal driving."
     },
     {
       "title": "Deppy",
+      "url": "https://github.com/ArneDePeuter/deppy",
       "year": "2025",
       "tech": "Python, asyncio, pytest",
-      "text": "An open-source library for data pipelines shaped as any graph of dependencies, with async and threaded concurrency; published on PyPI with 18 releases and full test coverage."
+      "text": "Open-source library that runs data pipelines as a graph of dependencies, in parallel where possible. 18 releases on PyPI (dep-python) and full test coverage."
+    },
+    {
+      "title": "C compiler",
+      "url": "https://github.com/ArneDePeuter/UA-2024-Compiler",
+      "year": "2024",
+      "tech": "Python, ANTLR, LLVM",
+      "text": "In a team of three, built a compiler for a large part of C. Mainly worked on the parser, syntax tree, optimisations and LLVM back end."
     }
   ],
   "skills": [
@@ -93,7 +92,6 @@
         "LangChain",
         "LangGraph",
         "MCP",
-        "Ollama",
         "pandas",
         "NumPy"
       ]
@@ -102,8 +100,6 @@
       "group": "Programming",
       "items": [
         "Python",
-        "C++",
-        "C",
         "SQL",
         "TypeScript"
       ]
@@ -117,7 +113,6 @@
         "SQLAlchemy",
         "dlt",
         "REST APIs",
-        "WebSockets",
         "React"
       ]
     },
@@ -129,7 +124,6 @@
         "GitHub Actions",
         "GitLab CI",
         "Azure",
-        "Nginx",
         "Linux"
       ]
     },
@@ -143,6 +137,6 @@
     }
   ],
   "activities": [
-    "Cyber Security Challenge Belgium 2026 (qualifiers): 109th of 632 players (top 18%) and 6th of 22 from the University of Antwerp, in my first capture the flag, playing one of the two days."
+    "Cyber Security Challenge Belgium 2026 (qualifiers): 109th of 632 players (top 18%), in my first capture the flag."
   ]
 }
