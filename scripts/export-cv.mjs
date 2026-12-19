@@ -47,18 +47,18 @@ function html(hero, cv, fontData, phone) {
 <title>${esc(hero.firstName)} ${esc(hero.lastName)} CV</title>
 <style>
   @font-face { font-family: 'Schibsted Grotesk'; src: url(data:font/ttf;base64,${fontData}) format('truetype'); font-weight: 400 900; }
-  @page { size: A4; margin: 12mm 15mm; }
+  @page { size: A4; margin: 11mm 15mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Schibsted Grotesk', Arial, sans-serif; font-size: 10pt; line-height: 1.36; color: #14171c; }
+  body { font-family: 'Schibsted Grotesk', Arial, sans-serif; font-size: 10pt; line-height: 1.33; color: #14171c; }
   a { color: inherit; text-decoration: none; }
   header { margin-bottom: 6pt; }
   h1 { font-size: 23pt; font-weight: 700; word-spacing: 0.06em; line-height: 1.1; }
   .headline { font-size: 11pt; color: #1f47d1; font-weight: 500; margin-top: 2pt; }
   .contact { margin-top: 4pt; font-size: 9.4pt; color: #3c4350; }
   .contact a { text-decoration: underline; text-decoration-color: #8a94a6; text-underline-offset: 2pt; }
-  section { margin-top: 10pt; }
+  section { margin-top: 9pt; }
   h2 { font-size: 11pt; font-weight: 700; color: #1f47d1; border-bottom: 0.8pt solid #c9d0dc; padding-bottom: 1.5pt; margin-bottom: 5pt; }
-  .item { margin-bottom: 6pt; }
+  .item { margin-bottom: 5.5pt; }
   .item:last-child { margin-bottom: 0; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
   h3 { font-size: 10.2pt; font-weight: 700; }

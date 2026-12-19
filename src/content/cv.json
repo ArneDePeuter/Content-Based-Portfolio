@@ -39,7 +39,8 @@
       "end": "2028-01",
       "expected": true,
       "bullets": [
-        "Research project and thesis on LLM-driven software engineering (coding agents)."
+        "Research project: benchmarking how well coding agents (Claude Code, Codex) stick to earlier decisions across sessions.",
+        "Master's thesis: designing a memory that helps them do that better."
       ]
     },
     {
@@ -72,7 +73,7 @@
       "url": "https://github.com/ArneDePeuter/deppy",
       "year": "2025",
       "tech": "Python, asyncio, pytest",
-      "text": "A self-made, open-source Python library for data pipelines where a step can depend on several earlier ones. It runs steps in parallel where possible and is published on PyPI."
+      "text": "A self-made, open-source Python library for data pipelines where a step can depend on several earlier ones. It runs steps in parallel where possible and is published on PyPI as dep-python."
     },
     {
       "title": "C compiler",
