@@ -112,8 +112,7 @@
         "PostgreSQL",
         "SQLAlchemy",
         "dlt",
-        "REST APIs",
-        "React"
+        "REST APIs"
       ]
     },
     {
@@ -131,7 +130,7 @@
       "group": "Languages",
       "items": [
         "Dutch (native)",
-        "English (fluent, C2)",
+        "English (fluent)",
         "French and German (basic, understanding)"
       ]
     }
