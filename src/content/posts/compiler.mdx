@@ -1,6 +1,6 @@
 ---
 title: "C compiler"
-description: "A compiler for a large part of C, written from scratch in Python: it checks the code, optimises it, and generates both LLVM IR and MIPS assembly."
+description: "A compiler for a subset of C, written from scratch in Python: it checks the code, optimises it, and generates both LLVM IR and MIPS assembly."
 date: "2024-06-02"
 type: university
 tags: ["Python", "ANTLR", "LLVM", "llvmlite", "MIPS", "pytest", "GitHub Actions"]
@@ -10,7 +10,7 @@ links:
     url: https://github.com/ArneDePeuter/UA-2024-Compiler
 ---
 
-A project for the Compilers course at the University of Antwerp, in a team of three. Over one semester we built a compiler for a large part of C, from scratch in Python. It turns C source code into two targets: LLVM IR, which LLVM can compile for any machine, and MIPS assembly, which runs on a simulated processor. I'm proud of it as a whole: by the end, it compiled real programs with pointers, arrays, structs and recursive functions.
+A project for the Compilers course at the University of Antwerp, in a team of three. Over one semester we built a compiler for a subset of C, from scratch in Python. It turns C source code into two targets: LLVM IR, which LLVM can compile for any machine, and MIPS assembly, which runs on a simulated processor. I'm proud of it as a whole: by the end, it compiled real programs with pointers, arrays, structs and recursive functions.
 
 ## How it works
 
@@ -28,7 +28,7 @@ The syntax tree and the symbol table can both be drawn as graphs, which helped a
 
 ## What it compiles
 
-Pointers and pointer arithmetic, multi-dimensional arrays, strings, structs that contain other structs, enums, typedefs, `if`, `switch` and all loops, functions with recursion, global and local variables, and `printf` and `scanf` for input and output.
+Pointers and pointer arithmetic, multi-dimensional arrays, strings, structs that contain other structs, enums, typedefs, `if`, `switch`, `while` and `for` loops, functions with recursion, global and local variables, and `printf` and `scanf` for input and output.
 
 ## My part
 

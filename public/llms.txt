@@ -21,8 +21,8 @@ My interests follow my work. Whatever field I end up in, I get drawn in until I 
 
 ## Tech Stack
 - Languages: Python, C++, C, SQL, TypeScript
-- Data science & AI: PyTorch, pandas, NumPy, scikit-learn, dlt, LangGraph
-- Backend & infrastructure: FastAPI, PostgreSQL, Docker, Nginx, React
+- Data science & AI: PyTorch, TensorFlow Lite, scikit-learn, LlamaIndex, LangChain, LangGraph, MCP, pandas, NumPy
+- Backend & infrastructure: FastAPI, Flask, PostgreSQL, Supabase, DuckDB, SQLAlchemy, Alembic, dlt, Docker, Git, GitHub Actions, GitLab CI, pytest, Azure, Google Cloud, Linux
 
 ## Notes
 - Posts have "type": work, university or personal; "tags" are the technologies used
@@ -113,7 +113,7 @@ You play against it from the command line: enter moves, undo or redo them, ask f
 
 ---
 title: "C compiler"
-description: "A compiler for a large part of C, written from scratch in Python: it checks the code, optimises it, and generates both LLVM IR and MIPS assembly."
+description: "A compiler for a subset of C, written from scratch in Python: it checks the code, optimises it, and generates both LLVM IR and MIPS assembly."
 date: "2024-06-02"
 type: university
 tags: ["Python", "ANTLR", "LLVM", "llvmlite", "MIPS", "pytest", "GitHub Actions"]
@@ -123,7 +123,7 @@ links:
     url: https://github.com/ArneDePeuter/UA-2024-Compiler
 ---
 
-A project for the Compilers course at the University of Antwerp, in a team of three. Over one semester we built a compiler for a large part of C, from scratch in Python. It turns C source code into two targets: LLVM IR, which LLVM can compile for any machine, and MIPS assembly, which runs on a simulated processor. I'm proud of it as a whole: by the end, it compiled real programs with pointers, arrays, structs and recursive functions.
+A project for the Compilers course at the University of Antwerp, in a team of three. Over one semester we built a compiler for a subset of C, from scratch in Python. It turns C source code into two targets: LLVM IR, which LLVM can compile for any machine, and MIPS assembly, which runs on a simulated processor. I'm proud of it as a whole: by the end, it compiled real programs with pointers, arrays, structs and recursive functions.
 
 ## How it works
 
@@ -141,7 +141,7 @@ The syntax tree and the symbol table can both be drawn as graphs, which helped a
 
 ## What it compiles
 
-Pointers and pointer arithmetic, multi-dimensional arrays, strings, structs that contain other structs, enums, typedefs, `if`, `switch` and all loops, functions with recursion, global and local variables, and `printf` and `scanf` for input and output.
+Pointers and pointer arithmetic, multi-dimensional arrays, strings, structs that contain other structs, enums, typedefs, `if`, `switch`, `while` and `for` loops, functions with recursion, global and local variables, and `printf` and `scanf` for input and output.
 
 ## My part
 
@@ -338,7 +338,7 @@ On top of that, Deppy has:
 
 ## Building a library properly
 
-Deppy was never really used in production, but it was my first clean library, and I treated it like one: full test coverage, documentation with examples, optional extras for the helpers that need other packages, and 18 releases on PyPI.
+Deppy was never really used in production, but it was my first clean library, and I treated it like one: full test coverage, documentation with examples, and optional extras for the helpers that need other packages.
 
 
 
@@ -425,7 +425,7 @@ Along the way I ran into a limitation in dlt itself: request headers could not d
 
 ## AI assistant for school planning (2025)
 
-My bachelor's individual project, done at In2Facts. Primary schools in Flanders receive their teaching hours through official letters from the government, and the school leader then has to divide those hours among the teachers, within the rules. I built a system where they can do that by chatting with an AI assistant:
+Primary schools in Flanders receive their teaching hours through official letters from the government, and the school leader then has to divide those hours among the teachers, within the rules. I built a system where they can do that by chatting with an AI assistant:
 
 - **Reading the letters.** Azure Document Intelligence recognises which kind of letter a PDF is and extracts the allocated hours, tested against real letters.
 - **Planning.** A constraint solver divides the hours over the teachers, taking into account their working hours, qualifications, priority and absences.
