@@ -23,6 +23,7 @@ const section = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
 const role = (r) => `
   <div class="item">
     <div class="row"><h3>${esc(r.title)}, <span class="org">${esc(r.organization)}</span></h3><span class="date">${period(r)}</span></div>
+    ${r.tech ? `<p class="tech">${esc(r.tech)}</p>` : ''}
     ${r.bullets?.length ? `<ul>${r.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
   </div>`;
 

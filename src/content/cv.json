@@ -16,7 +16,7 @@
       "url": "https://arne.depeuter.org"
     }
   ],
-  "summary": "Master's student in Computer Science (Data Science and AI) with two years of part-time experience in Python back ends, data pipelines and LLM applications. Looking for a part-time AI or software engineering role of 2 to 3 days a week from January 2027, with the aim of going full-time after graduation.",
+  "summary": "Master's student in Computer Science (Data Science and AI) with two years of part-time experience in Python back ends, data pipelines and LLM applications. Looking for a part-time AI or software engineering role of 2 to 3 days a week from January 2027, with the aim of going full-time from early 2028.",
   "experience": [
     {
       "title": "Software Engineer (part-time)",
@@ -26,9 +26,9 @@
       "bullets": [
         "Built a prototype AI assistant that helps school leaders divide teaching hours, connecting an LLM through MCP to document extraction, a constraint solver and a vector database.",
         "Created Configsource, a library that turns dlt data pipelines into configuration, so new data sources need little or no code. Kept test coverage at 100%.",
-        "Proposed and prototyped a feature for the open-source library dlt, later shipped in a reworked form.",
         "Built a service that shifts electric vehicle charging to the hours when electricity is cheaper."
-      ]
+      ],
+      "tech": "Python, FastAPI, PostgreSQL, dlt, LangChain, Docker, Azure"
     }
   ],
   "education": [
@@ -48,38 +48,38 @@
       "start": "2022-09",
       "end": "2026-06",
       "bullets": [
-        "Graduated with distinction while working part-time."
+        "Graduated with distinction. Finished the last courses during the first year of the master's."
       ]
     }
   ],
   "projects": [
     {
-      "title": "Bachelor's thesis: RBFA football platform",
-      "url": "https://arne.depeuter.org/posts/rbfa/",
-      "year": "2025",
-      "tech": "Python, Flask, PostgreSQL, LlamaIndex, Docker",
-      "text": "In a team of about 40 students, set up the workflows behind an LLM chatbot on small local models, built a shared database library, and cut statistics queries from 5–10 seconds to milliseconds."
-    },
-    {
       "title": "Dashcam crash detection",
       "url": "https://github.com/ArneDePeuter/UA-2026-Dashcam",
       "year": "2026",
       "tech": "Python, TensorFlow Lite, MQTT, Google Coral",
-      "text": "In a team of three, built the model and all device software. It detects crashes on the device itself, catching 81% of crashes with false alarms on about 7% of normal driving."
+      "text": "A machine learning and IoT project: a dashcam that detects crashes on the device itself with an LSTM classifier, then uploads the footage, location and impact data. Team of three."
+    },
+    {
+      "title": "Bachelor's thesis: RBFA football platform",
+      "url": "https://arne.depeuter.org/posts/rbfa/",
+      "year": "2025",
+      "tech": "Python, LlamaIndex, PostgreSQL, Docker, GitLab CI",
+      "text": "A platform for the Royal Belgian Football Association to analyse matches and players, with video analysis, statistics and a chatbot. Team of about 40 students."
     },
     {
       "title": "Deppy",
       "url": "https://github.com/ArneDePeuter/deppy",
       "year": "2025",
       "tech": "Python, asyncio, pytest",
-      "text": "Open-source library that runs data pipelines as a graph of dependencies, in parallel where possible. 18 releases on PyPI (dep-python) and full test coverage."
+      "text": "A self-made, open-source Python library for data pipelines where a step can depend on several earlier ones. It runs steps in parallel where possible and is published on PyPI."
     },
     {
       "title": "C compiler",
       "url": "https://github.com/ArneDePeuter/UA-2024-Compiler",
       "year": "2024",
       "tech": "Python, ANTLR, LLVM",
-      "text": "In a team of three, built a compiler for a large part of C. Mainly worked on the parser, syntax tree, optimisations and LLVM back end."
+      "text": "A compiler for a large part of C, written from scratch, that generates LLVM and MIPS code. Team of three."
     }
   ],
   "skills": [
@@ -134,11 +134,11 @@
       "items": [
         "Dutch (native)",
         "English (fluent)",
-        "French and German (basic, understanding)"
+        "French and German (basic)"
       ]
     }
   ],
   "activities": [
-    "Cyber Security Challenge Belgium 2026 (qualifiers): 109th of 632 players (top 18%), in my first capture the flag."
+    "Cyber Security Challenge Belgium 2026 (qualifiers): 109th of 632 (top 18%), in my first security competition."
   ]
 }
