@@ -16,7 +16,7 @@
       "url": "https://arne.depeuter.org"
     }
   ],
-  "summary": "Master's student in Computer Science (Data Science and AI) with two years of part-time experience in Python back ends, data pipelines and LLM applications. Looking for a part-time AI or software engineering role of 2 to 3 days a week from January 2027, with the aim of going full-time from early 2028.",
+  "summary": "Master's student in Computer Science (Data Science and AI) with two years of part-time experience in Python backends, data pipelines and LLM applications. Looking for a part-time AI or software engineering role of 2 to 3 days a week from January 2027, with the aim of going full-time from early 2028.",
   "experience": [
     {
       "title": "Software Engineer (part-time)",
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "group": "Back end and data",
+      "group": "Backend and data",
       "items": [
         "FastAPI",
         "Flask",
