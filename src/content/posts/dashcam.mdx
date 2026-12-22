@@ -27,8 +27,8 @@ All devices talk to each other over MQTT. The edge host keeps the last few secon
 
 The starting point was a published model for anticipating accidents in dashcam video (Chan et al., 2016). It relies on large networks, Faster R-CNN and VGG16 with an attention-based RNN, that are far too heavy for the Coral board. I kept the core idea, looking at a short sequence of frames rather than a single one, and rebuilt the rest for the hardware:
 
-- **MobileNetV2 instead of VGG16.** I fine-tuned it on crash and normal frames from the Car Crash Dataset and quantised it to 8-bit integers, so it runs on the Coral's Edge TPU in about 11 ms per frame.
+- **MobileNetV2 instead of VGG16.** I fine-tuned it on crash and normal frames from the [Car Crash Dataset](https://github.com/Cogito2012/CarCrashDataset) and quantised it to 8-bit integers, so it runs on the Coral's Edge TPU in about 11 ms per frame.
 - **Frame differences as a motion signal.** Each frame's features are combined with how much it changed from the previous frame, a cheap replacement for the motion features of the original paper.
 - **A small LSTM over 10 frames.** The Edge TPU is not suited to recurrent networks, so the LSTM runs on the board's CPU as a plain NumPy computation. At about 68 ms per window, it is the slowest step.
 
-On the test set, the model catches 81% of crashes, with false alarms on about 7% of normal driving footage. Training was done on a GPU in Google Colab.
+On the test set, the model catches 81% of crashes, with false alarms on about 7% of normal driving footage. Training was done on a GPU in Google Colab. The video frames in the image at the top are from the Car Crash Dataset (Bao et al., 2020).
