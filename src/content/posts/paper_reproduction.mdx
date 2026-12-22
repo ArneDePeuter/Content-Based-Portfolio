@@ -1,0 +1,46 @@
+---
+title: "Reproducing papers with AI agents"
+description: "A system of AI agents that starts from a research paper's PDF, finds its code and data, reruns the experiments and reports which results hold up."
+date: "2026-12-20"
+type: university
+tags: ["Python", "LangGraph", "LangChain", "LangSmith", "Docker", "Pydantic"]
+thumbnail: /images/posts/paper_reproduction.webp
+---
+
+Many AI papers leave out details that you need to repeat their experiments. For a group project at the University of Antwerp, a team of five, we built a system that tries to reproduce a paper from nothing but its PDF. It searches for the code and data, checks whether the code does what the paper says, reruns the experiments in a Docker container, and reports which results match. We tested it on five papers about recommender systems. I built the web search agent and the poster, brought all the agents together into one system, and wrote a large part of the shared code around them.
+
+Using AI was heavily encouraged in this course, also for writing the code, so I went all out with it.
+
+## How a run works
+
+An orchestrator, itself a language model, directs seven agents. It calls them as tools and decides after every step what to do next:
+
+| Agent | What it does |
+|---|---|
+| Web search | Finds the code, datasets and missing details |
+| Reproducibility analysis | Judges which experiments can be reproduced |
+| Code analysis | Compares the code that was found with the paper |
+| Code planner | Plans the experiments |
+| Coder | Adapts the code and runs it in the container |
+| Experiment summarizer | Summarises and plots what came out |
+| Reporter | Writes the report and the poster |
+
+The main idea is that language models interpret and plan, while ordinary code checks their evidence and computes every number and verdict. Code also enforces the order of the steps, a run that was stopped can be resumed, and a person can be asked to approve expensive or risky steps.
+
+## What came out
+
+| Paper | Outcome |
+|---|---|
+| SASRec | Partially reproduced: 14 of 16 values within 5% of the paper |
+| GRU4Rec | Partially reproduced: 6 of 8 values within 5% |
+| LightGCN | Stopped after 27 hours, before the experiments were finished |
+| EASE | Stopped early: the authors' code isn't public |
+| BPR | Stopped early: the data isn't publicly available |
+
+A run cost between $4.72 and $17.39 in model usage. In a separate run where it was allowed to write the code itself, the system also reproduced 9 values of EASE.
+
+Every run ends with a full report and a poster that shows the result on one page: our values next to the paper's, or why something wasn't run. This is the one for SASRec:
+
+<a href="/images/posts/paper_reproduction/poster.webp">
+  <img src="/images/posts/paper_reproduction/poster.webp" width="1562" height="1120" loading="lazy" alt="Poster for the SASRec paper, marked as partially reproduced: green bars for values within 5% of the paper, two red bars for values that differ, and dashed boxes for what was not run" class="w-full rounded-[4px] border border-rule" />
+</a>
