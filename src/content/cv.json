@@ -3,24 +3,25 @@
   "citizenship": "Belgian and US citizen",
   "links": [
     {
+      "prefix": "Portfolio",
+      "label": "arne.depeuter.org",
+      "url": "https://arne.depeuter.org"
+    },
+    {
       "label": "linkedin.com/in/arne-de-peuter",
       "url": "https://linkedin.com/in/arne-de-peuter"
     },
     {
       "label": "github.com/ArneDePeuter",
       "url": "https://github.com/ArneDePeuter"
-    },
-    {
-      "prefix": "Portfolio",
-      "label": "arne.depeuter.org",
-      "url": "https://arne.depeuter.org"
     }
   ],
-  "summary": "Master's student in Computer Science (Data Science and AI) with two years of part-time experience in Python backends, data pipelines and LLM applications. Looking for a part-time AI or software engineering role on an employee contract, 2 to 3 days a week, with the aim of going full-time from early 2028.",
+  "summary": "Master's student in Computer Science (Data Science and AI) with two years of part-time experience in Python backends, data pipelines and LLM applications. Available immediately for a part-time AI or software engineering role, 2 to 3 days a week, with the aim of going full-time from early 2028.",
   "experience": [
     {
       "title": "Software Engineer (part-time)",
       "organization": "In2Facts",
+      "url": "https://arne.depeuter.org/posts/in2facts/",
       "start": "2023-06",
       "end": "2025-06",
       "bullets": [
@@ -39,7 +40,7 @@
       "end": "2028-01",
       "expected": true,
       "bullets": [
-        "Research project: benchmarking how well coding agents (Claude Code, Codex) stick to earlier decisions across sessions.",
+        { "link": "Research project", "url": "https://arne.depeuter.org/posts/research/", "text": ": benchmarking how well coding agents (Claude Code, Codex) stick to earlier decisions across sessions." },
         "Master's thesis: a memory system that helps coding agents keep to those decisions across sessions."
       ]
     },
@@ -63,10 +64,10 @@
     },
     {
       "title": "Dashcam crash detection",
-      "url": "https://github.com/ArneDePeuter/UA-2026-Dashcam",
+      "url": "https://arne.depeuter.org/posts/dashcam/",
       "year": "2026",
       "tech": "Python, TensorFlow Lite, MQTT, Google Coral",
-      "text": "A machine learning and IoT project: a dashcam that detects crashes on the device itself with an LSTM classifier, then uploads the footage, location and impact data. Team of three."
+      "text": "A dashcam that detects crashes on the device itself with an LSTM classifier, then uploads the footage, location and impact data. Team of three. Built the model and the software on the devices."
     },
     {
       "title": "Bachelor's thesis: RBFA football platform",
@@ -77,14 +78,14 @@
     },
     {
       "title": "Deppy",
-      "url": "https://github.com/ArneDePeuter/deppy",
+      "url": "https://arne.depeuter.org/posts/deppy/",
       "year": "2025",
       "tech": "Python, asyncio, pytest",
       "text": "An open-source Python library for data pipelines where a step can depend on several earlier ones. It runs steps in parallel where possible and is published on PyPI as dep-python. Solo project."
     },
     {
       "title": "C compiler",
-      "url": "https://github.com/ArneDePeuter/UA-2024-Compiler",
+      "url": "https://arne.depeuter.org/posts/compiler/",
       "year": "2024",
       "tech": "Python, ANTLR, LLVM",
       "text": "A compiler for a subset of C, with pointers, structs and recursion, that outputs LLVM and MIPS. Team of three."
